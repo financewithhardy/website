@@ -56,11 +56,11 @@ window.SITE = {
       sources: [
         { t: "Federal Reserve, FOMC statement, 9 December 2026", u: "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" },
         { t: "Federal Reserve, FOMC statement on the first rise of the year, 16 September 2026", u: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm" },
-        { t: "European Central Bank, monetary policy decisions, 17 December 2026 (via Banco de España)", u: "https://www.bde.es/f/webbe/GAP/Secciones/SalaPrensa/ComunicadosBCE/DecisionesPoliticaMonetaria/26/mp261217en.pdf" },
+        { t: "European Central Bank, monetary policy decisions, 17 December 2026", u: "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html" },
         { t: "Bank of Japan, change in the guideline for money market operations, 18 December 2026", u: "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf" },
         { t: "Federal Reserve, economic projections, 9 December 2026", u: "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm" },
-        { t: "Dow Jones Newswires, text of the ECB decisions, 17 December 2026", u: "https://www.finanznachrichten.de/nachrichten-2026-12/70415157-dokumentation-text-zu-den-ezb-beschluessen-015.htm" },
-        { t: "IEU Monitoring, ECB statement on the energy shock, 17 December 2026", u: "https://ieu-monitoring.com/editorial/ecb-raises-key-interest-rates-by-25-basis-points-as-energy-shock-persists/1256958/" },
+        { t: "European Central Bank, staff economic projections for the euro area, December 2026", u: "https://www.ecb.europa.eu/press/projections/html/ecb.projections202612_eurosystemstaff~871a29237f.en.html" },
+        { t: "European Central Bank, monetary policy statement and press conference, 17 December 2026", u: "https://www.ecb.europa.eu/press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html" },
         { t: "US Treasury, daily par yield curve rates, December 2026", u: "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612" },
         { t: "Bank of England, Monetary Policy Summary and minutes, December 2026", u: "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026" },
         { t: "Bank of England, Monetary Policy Summary and minutes, November 2026", u: "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026/" },
@@ -144,7 +144,7 @@ window.SITE = {
             { l: "Middle East", v: -17.2, t: "−17.2%" }
           ] } },
         { p: "Asia adds about four percentage points to world trade growth, which is more than the entire 3.9% total. The Middle East subtracts from it. Its crude oil exports fell 24% in the first half of the year and its liquefied gas exports fell 47%. [2]" },
-        { p: "Europe is close to standing still. It sells about 35% of the world's exports but only around 10% of the AI-related goods that are growing. [2]" },
+        { p: "Europe is close to standing still. In 2025 it sold 35.5% of the world's exports but only 10.6% of the AI-related goods that are growing. [2]" },
         { h: "Why it matters" },
         { p: "A total can hide a dependency. If companies slow their AI spending, trade loses its main engine while the energy damage remains. The WTO names this as a key risk. [2]" },
         { p: "Trade barriers add friction as well. By the end of June, import barriers added since 2009 covered 29.6% of what G20 countries buy from abroad. In November the WTO said the pile of such measures was the largest since it began counting in 2009. [3] Countries that joined the electronics supply chain are gaining. Countries that export energy through disrupted routes, or older manufactured goods, are not." }
