@@ -37,7 +37,7 @@ window.SITE = {
       },
       body: [
         { h: "What happened" },
-        { p: "On 9 December the US Federal Reserve raised its target range to 4–4.25%, and every voting member agreed. [1] It was the Fed's second rise of 2026. [2] Eight days later the European Central Bank lifted its deposit rate to 2.75%. [3] The next day the Bank of Japan went to about 1.5%, its third rise of the year and its highest rate in 31 years. [4]" },
+        { p: "On 9 December the US Federal Reserve raised its target range to 4–4.25%, and every voting member agreed. [1] It was the Fed's second rise of 2026. [2] [12] Eight days later the European Central Bank lifted its deposit rate to 2.75%. [3] The next day the Bank of Japan went to about 1.5%, its third rise of the year and its highest rate in 31 years. [4]" },
         { p: "The Bank of England, which had already raised in November, stayed at 4%, but only just. Five members voted to hold and four wanted to go to 4.25%. [9] [10]" },
         { h: "Why they moved" },
         { p: "The shared reason is inflation. In Europe, ECB staff expect prices to rise 3.1% in both 2026 and 2027, well above the 2% target, before easing to 2.3% in 2028. [6] The bank blames an energy shock that began in March and has lasted longer than it hoped. [7]" },
@@ -55,7 +55,7 @@ window.SITE = {
       signal: "Whether the ECB's 3.1% inflation forecast for 2027 is revised up or down in March.",
       sources: [
         { t: "Federal Reserve, FOMC statement, 9 December 2026", u: "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" },
-        { t: "Political.org, central bank week preview, 13 December 2026", u: "https://political.org/2026/12/13/ecb-bank-of-england-and-bank-of-japan-set-to-decide-on-rate-hikes-this-week-as-nvidia-slump-and-lutnick-hearing-test-markets/" },
+        { t: "Federal Reserve, FOMC statement on the first rise of the year, 16 September 2026", u: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm" },
         { t: "European Central Bank, monetary policy decisions, 17 December 2026 (via Banco de España)", u: "https://www.bde.es/f/webbe/GAP/Secciones/SalaPrensa/ComunicadosBCE/DecisionesPoliticaMonetaria/26/mp261217en.pdf" },
         { t: "Hürriyet Daily News, Bank of Japan raises rates, December 2026", u: "https://www.hurriyetdailynews.com/amp/bank-of-japan-hikes-key-interest-rate-to-31-year-high-230707" },
         { t: "Federal Reserve, economic projections, 9 December 2026", u: "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm" },
@@ -64,7 +64,8 @@ window.SITE = {
         { t: "Advisor Perspectives, Treasury yields, 18 December 2026", u: "https://www.advisorperspectives.com/dshort/updates/2026/12/18/treasury-yields-snapshot-december-18-2026" },
         { t: "Bank of England, Monetary Policy Summary and minutes, December 2026", u: "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026" },
         { t: "StockAnalysis, Bank Rate by decision in 2026", u: "https://stockanalysis.com/news/bank-of-england-holds-rates-december-2026/" },
-        { t: "Kalkine, US 10-year yield, December 2026", u: "https://kalkine.com.au/news/economic-news/why-has-the-10-year-us-yield-held-at-502-after-an-encouraging-20-year-auction" }
+        { t: "Kalkine, US 10-year yield, December 2026", u: "https://kalkine.com.au/news/economic-news/why-has-the-10-year-us-yield-held-at-502-after-an-encouraging-20-year-auction" },
+        { t: "NPR, the Fed raises rates for the second time this year, 9 December 2026", u: "https://www.opb.org/article/2026/12/09/federal-reserve-raises-interest-rate-despite-trump-pressure/" }
       ]
     },
     {
