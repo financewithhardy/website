@@ -18,6 +18,8 @@ window.SITE = {
   posts: [
     {
       slug: "central-banks-raise-rates",
+      big: { n: "9 days", t: "for three major central banks to raise rates" },
+      brief: ["The US, the euro area and Japan all raised rates in December. Britain held by one vote.", "The reason is inflation, which the ECB expects to stay above its target through 2027.", "Loans could stay expensive in 2027, for companies, governments and emerging economies."],
       section: "markets",
       date: "2026-12-27",
       title: "Interest rates are rising together again",
@@ -67,6 +69,8 @@ window.SITE = {
     },
     {
       slug: "memory-chip-boom",
+      big: { n: "79%", t: "of this year's chip growth is memory" },
+      brief: ["Chip sales are forecast to reach $1.8 trillion in 2026, more than double last year.", "Most of the jump is memory chips, helped by higher prices. Without them, growth is about 38%.", "Growth built on prices can reverse quickly when new supply arrives."],
       section: "industry",
       date: "2026-12-27",
       title: "Nearly four-fifths of this year's chip boom is memory",
@@ -108,6 +112,8 @@ window.SITE = {
     },
     {
       slug: "ai-goods-carry-world-trade",
+      big: { n: "47%", t: "of trade growth comes from AI-related goods" },
+      brief: ["World goods trade is forecast to grow 3.9% in 2026, about twice the first estimate.", "AI-related goods are a small share of trade but drive nearly half of its growth.", "If AI spending slows, trade loses its main engine while energy exports are still weak."],
       section: "trade",
       date: "2026-12-27",
       title: "One-seventh of world trade is driving nearly half its growth",
@@ -158,6 +164,8 @@ window.SITE = {
     },
     {
       slug: "banks-ai-agents",
+      big: { n: "2%", t: "of UK firms answering give AI agents broad freedom" },
+      brief: ["Most UK financial firms that answered use AI agents that suggest and leave the decision to a person.", "Banks hold back because the firm stays responsible when an agent makes a mistake.", "More freedom is likely to come in small steps, starting with low-risk tasks."],
       section: "ai-finance",
       date: "2026-12-27",
       title: "Banks have hired AI agents. Few let them act alone",
