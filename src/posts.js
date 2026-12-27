@@ -9,11 +9,12 @@ window.SITE = {
     trade: { name: "Trade", about: "Goods, energy, tariffs and the politics that redirect them." },
     "ai-finance": { name: "AI in finance", about: "What banks and regulators are doing with artificial intelligence." }
   },
+  // `end` is the last day of the event. The header shows the first one that has not passed.
   diary: [
-    { when: "21–22 Jan", what: "Bank of Japan meets", why: "It also publishes its quarterly outlook report." },
-    { when: "26–27 Jan", what: "US Federal Reserve meets", why: "First decision since officials raised their 2027 rate forecast." },
-    { when: "4 Feb", what: "ECB and Bank of England decide", why: "Four of nine Bank of England members already wanted a rise in December." },
-    { when: "16 Feb", what: "New York's AI agent consultation closes", why: "The state regulator asked 26 questions about agents that act for customers." }
+    { when: "21–22 Jan", end: "2027-01-22", what: "Bank of Japan meets", why: "It also publishes its quarterly outlook report." },
+    { when: "26–27 Jan", end: "2027-01-27", what: "US Federal Reserve meets", why: "First decision since officials raised their 2027 rate forecast." },
+    { when: "4 Feb", end: "2027-02-04", what: "ECB and Bank of England decide", why: "Four of nine Bank of England members already wanted a rise in December." },
+    { when: "16 Feb", end: "2027-02-16", what: "New York's AI agent consultation closes", why: "The state regulator asked 26 questions about agents that act for customers." }
   ],
   posts: [
     {

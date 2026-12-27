@@ -67,9 +67,10 @@ const page = (hash, root, notFound) => {
   }
   if (s) h = h.replace(/<label class="sr"[\s\S]*?<\/label>/, '').replace(/<p class="m" id="cnt"[^>]*><\/p>/, '');
   if (notFound) h = h.replace(/<div id="v-about"[\s\S]*?<\/div>/, '<div class="w pg"><h1>Page not found</h1><p>The page may have moved. The <a href="#home">front page</a> has our latest articles.</p></div>');
-  else h = h.replace(`<li><a href="#${p ? p.section : hash}">`, m => m.replace('>', '>').replace('">', '" aria-current="page">'));
+  else h = h.replaceAll(`<li><a href="#${p ? p.section : hash}">`, m => m.replace('>', '>').replace('">', '" aria-current="page">'));
   if (C.contact) h = h.replace('Contact address: to be added before launch.', () => `Contact: <a href="mailto:${esc(C.contact)}">${esc(C.contact)}</a>`);
   h = h.replace(/href="#([\w-]+)"/g, (m, x) => x in dir ? `href="${(root + dir[x]) || './'}"` : m);
+  h = h.replace(/href="#(what-next|diary)"/g, (m, x) => `href="${root || './'}#${x}"`).replaceAll('action="#search"', `action="${root}search/"`);
   h = h.replace(/url\(fonts\//g, `url(${root}fonts/`);
 
   const desc = p ? p.dek : s ? s.about : 'World finance explained in plain English, with what may happen next.';
@@ -112,7 +113,9 @@ const X=${json(idx)},I=[...document.querySelectorAll('#items>article')],q=docume
 const go=()=>{const w=q.value.trim().toLowerCase().split(/\\s+/).filter(Boolean);let n=0;
 I.forEach((a,i)=>{const k=w.every(t=>X[i].includes(t));a.hidden=!k;n+=k});
 c.textContent=w.length?(n?n+(n===1?' article':' articles')+' found':'No articles found. Try a shorter or different word.'):'All '+n+' articles'};
-q.addEventListener('input',go);go();`;
+q.addEventListener('input',go);
+const from=()=>{if(location.hash.startsWith('#q='))q.value=decodeURIComponent(location.hash.slice(3));go()};
+addEventListener('hashchange',from);from();`;
   }
   h = h.replace(/<script src="posts\.js"><\/script>\s*<script>[\s\S]*?<\/script>/, () => `<script>\n${js}\n</script>`);
   put(notFound ? '404.html' : dir[hash] + 'index.html', h);
