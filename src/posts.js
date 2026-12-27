@@ -23,9 +23,9 @@ window.SITE = {
       title: "Interest rates are rising together again",
       dek: "The US, the euro area and Japan all raised rates within nine days in December. Anyone who has to refinance a loan in 2027 should pay attention.",
       chart: {
-        type: "towers",
+        type: "towers", unit: "%",
         title: "Policy rates before and after the December meetings",
-        note: "Percent. US figure is the top of the target range. Euro area is the deposit rate.",
+        note: "US figure is the top of the target range. Euro area is the deposit rate. Changes are in percentage points.",
         rows: [
           { l: "United States", prev: 4.0, now: 4.25 },
           { l: "Britain", prev: 4.0, now: 4.0 },
