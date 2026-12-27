@@ -8,6 +8,7 @@ const C = JSON.parse(fs.readFileSync('site.json', 'utf8'));
 const URL_ = (C.url || '').replace(/\/$/, '');
 const OUT = 'docs';
 const NAME = 'Finance with Hardy';
+const AUTHOR = 'Hardik Grover';
 const tpl = fs.readFileSync('src/index.html', 'utf8');
 const app = tpl.match(/<script src="posts\.js"><\/script>\s*<script>([\s\S]*?)<\/script>/)[1];
 const w = {};
@@ -97,7 +98,7 @@ const page = (hash, root, notFound) => {
       `<script type="application/ld+json">${json({
         '@context': 'https://schema.org', '@type': 'NewsArticle', headline: p.title, description: p.dek,
         datePublished: p.date, dateModified: p.updated || p.date, articleSection: S.sections[p.section].name,
-        author: { '@type': 'Organization', name: NAME }, publisher: { '@type': 'Organization', name: NAME },
+        author: { '@type': 'Person', name: AUTHOR, ...(URL_ ? { url: `${URL_}/about/` } : {}) }, publisher: { '@type': 'Organization', name: NAME },
         ...(URL_ ? { url: u, image: `${URL_}/${img}` } : {})
       })}</script>`);
   }
