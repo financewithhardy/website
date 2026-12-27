@@ -37,13 +37,13 @@ window.SITE = {
       },
       body: [
         { h: "What happened" },
-        { p: "On 9 December the US Federal Reserve raised its target range to 4–4.25%, and every voting member agreed. [1] It was the Fed's second rise of 2026. [2] [12] Eight days later the European Central Bank lifted its deposit rate to 2.75%. [3] The next day the Bank of Japan went to about 1.5%, its third rise of the year and its highest rate in 31 years. [4]" },
+        { p: "On 9 December the US Federal Reserve raised its target range to 4–4.25%, and every voting member agreed. [1] It was the Fed's second rise of 2026. [2] [12] Eight days later the European Central Bank lifted its deposit rate to 2.75%. [3] The next day the Bank of Japan went to about 1.5%, its third rise of the year and its highest rate in 31 years. [4] [11]" },
         { p: "The Bank of England, which had already raised in November, stayed at 4%, but only just. Five members voted to hold and four wanted to go to 4.25%. [9] [10]" },
         { h: "Why they moved" },
         { p: "The shared reason is inflation. In Europe, ECB staff expect prices to rise 3.1% in both 2026 and 2027, well above the 2% target, before easing to 2.3% in 2028. [6] The bank blames an energy shock that began in March and has lasted longer than it hoped. [7]" },
         { p: "In America the economy is also running strongly. Fed officials now think their rate will end 2027 at 4.6%, up from the 4.1% they expected in September. [5] From today's level, that is roughly two more quarter-point rises." },
         { h: "Why it matters" },
-        { p: "Central banks set the price of short-term money. Long-term borrowing follows its own path, and that has become expensive too. The yield on the US 10-year government bond was 4.98% on 18 December and 5.02% on 22 December. [8] [11] Lenders use that number as a starting point for mortgages, company bonds and loans to governments around the world." },
+        { p: "Central banks set the price of short-term money. Long-term borrowing follows its own path, and that has become expensive too. The yield on the US 10-year government bond was 4.98% on 18 December and 5.02% on 22 December. [8] Lenders use that number as a starting point for mortgages, company bonds and loans to governments around the world." },
         { p: "Three groups feel it first. Companies that borrowed cheaply years ago must replace those loans at today's rates. Governments with large debts pay more interest, which leaves less for everything else. Emerging economies, India included, face stronger competition for foreign money when safe US bonds pay about 5%." },
         { p: "Japan deserves its own line. For years investors borrowed yen at almost no cost and bought higher-paying assets abroad. Each Japanese rise makes that trade less attractive, and money that returns to Japan has to be sold out of somewhere else." }
       ],
@@ -57,14 +57,14 @@ window.SITE = {
         { t: "Federal Reserve, FOMC statement, 9 December 2026", u: "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" },
         { t: "Federal Reserve, FOMC statement on the first rise of the year, 16 September 2026", u: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm" },
         { t: "European Central Bank, monetary policy decisions, 17 December 2026 (via Banco de España)", u: "https://www.bde.es/f/webbe/GAP/Secciones/SalaPrensa/ComunicadosBCE/DecisionesPoliticaMonetaria/26/mp261217en.pdf" },
-        { t: "Hürriyet Daily News, Bank of Japan raises rates, December 2026", u: "https://www.hurriyetdailynews.com/amp/bank-of-japan-hikes-key-interest-rate-to-31-year-high-230707" },
+        { t: "Bank of Japan, change in the guideline for money market operations, 18 December 2026", u: "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf" },
         { t: "Federal Reserve, economic projections, 9 December 2026", u: "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm" },
         { t: "Dow Jones Newswires, text of the ECB decisions, 17 December 2026", u: "https://www.finanznachrichten.de/nachrichten-2026-12/70415157-dokumentation-text-zu-den-ezb-beschluessen-015.htm" },
         { t: "IEU Monitoring, ECB statement on the energy shock, 17 December 2026", u: "https://ieu-monitoring.com/editorial/ecb-raises-key-interest-rates-by-25-basis-points-as-energy-shock-persists/1256958/" },
-        { t: "Advisor Perspectives, Treasury yields, 18 December 2026", u: "https://www.advisorperspectives.com/dshort/updates/2026/12/18/treasury-yields-snapshot-december-18-2026" },
+        { t: "US Treasury, daily par yield curve rates, December 2026", u: "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612" },
         { t: "Bank of England, Monetary Policy Summary and minutes, December 2026", u: "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026" },
-        { t: "StockAnalysis, Bank Rate by decision in 2026", u: "https://stockanalysis.com/news/bank-of-england-holds-rates-december-2026/" },
-        { t: "Kalkine, US 10-year yield, December 2026", u: "https://kalkine.com.au/news/economic-news/why-has-the-10-year-us-yield-held-at-502-after-an-encouraging-20-year-auction" },
+        { t: "Bank of England, Monetary Policy Summary and minutes, November 2026", u: "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026/" },
+        { t: "Kyodo News via Bernama, Japan's third rate rise of the year, 18 December 2026", u: "https://bernama.com/en/world/news.php?id=2649541" },
         { t: "NPR, the Fed raises rates for the second time this year, 9 December 2026", u: "https://www.opb.org/article/2026/12/09/federal-reserve-raises-interest-rate-despite-trump-pressure/" }
       ]
     },
@@ -132,7 +132,7 @@ window.SITE = {
       body: [
         { h: "What happened" },
         { p: "In March the World Trade Organization expected goods trade to grow 1.9% in 2026. In October it roughly doubled that to 3.9%, and it forecasts 4.1% for 2027. [1] [2] The upgrade came during a year of conflict in the Middle East and new trade barriers." },
-        { p: "The explanation is a narrow group of products: chips, servers and the equipment around them. Trade in these AI-related goods grew 67% in the first half of 2026. They made up 14.8% of goods trade by value and 47% of its growth. [1] [3]" },
+        { p: "The explanation is a narrow group of products: chips, servers and the equipment around them. Trade in these AI-related goods grew 67% in the first half of 2026. They made up 14.8% of goods trade by value and 47% of its growth. [1] [2]" },
         { h: "The regions tell the real story", c: {
           type: "bars", title: "Expected change in goods exports, 2026", note: "Percent, by volume. WTO forecast, October 2026.", max: 20, div: 1,
           rows: [
@@ -147,17 +147,16 @@ window.SITE = {
         { p: "Europe is close to standing still. It sells about 35% of the world's exports but only around 10% of the AI-related goods that are growing. [2]" },
         { h: "Why it matters" },
         { p: "A total can hide a dependency. If companies slow their AI spending, trade loses its main engine while the energy damage remains. The WTO names this as a key risk. [2]" },
-        { p: "Trade barriers add friction as well. By the end of June, import barriers added since 2009 covered 29.6% of what G20 countries buy from abroad. In November the WTO said the pile of such measures was the largest since it began counting in 2009. [4] Countries that joined the electronics supply chain are gaining. Countries that export energy through disrupted routes, or older manufactured goods, are not." }
+        { p: "Trade barriers add friction as well. By the end of June, import barriers added since 2009 covered 29.6% of what G20 countries buy from abroad. In November the WTO said the pile of such measures was the largest since it began counting in 2009. [3] Countries that joined the electronics supply chain are gaining. Countries that export energy through disrupted routes, or older manufactured goods, are not." }
       ],
       scenarios: [
         { k: "Most likely", t: "Steady but lopsided", p: "Trade grows around 4% in 2027, close to the WTO forecast, with Asia far ahead of everyone else." },
         { k: "Better", t: "Energy routes reopen", p: "Middle East exports recover, fuel costs fall and growth spreads to more regions and products." },
         { k: "Worse", t: "Two engines stall", p: "AI investment cools while energy exports stay blocked. Trade growth falls back towards the 1.9% first forecast for 2026." }
       ],
-      signal: "New export orders. The WTO's December reading was still above normal but had cooled since July, which can point to slower trade ahead. [5]",
+      signal: "New export orders. The WTO's December reading was still above normal but had cooled since July, which can point to slower trade ahead. [4]",
       sources: [
         { t: "WTO, Global Trade Outlook and Statistics, October 2026 summary", u: "https://www.wto.org/english/res_e/publications_e/global-trade-outlook-and-statistics_execsum_e.htm" },
-        { t: "Third World Network, report on the WTO forecast, October 2026", u: "https://twn.my/title2/wto.info/2026/ti261011.htm" },
         { t: "WTO, Global Trade Outlook and Statistics, October 2026 full report", u: "https://www.wto.org/english/res_e/booksp_e/gtos1026_e.pdf" },
         { t: "WTO, report on G20 trade measures, 23 November 2026", u: "https://wto.org/english/news_e/news26_e/tmg20_23nov26_559_e.htm" },
         { t: "WTO, Goods Trade Barometer, 11 December 2026", u: "https://www.wto.org/english/news_e/news26_e/wtoi_11dec26_584_e.htm" }
@@ -185,11 +184,11 @@ window.SITE = {
       },
       body: [
         { h: "What happened" },
-        { p: "An AI agent is software that can carry out a task in several steps, such as checking an invoice and then paying it. A survey by the Bank of England and the Financial Conduct Authority, published in October, shows how far finance has gone. Among firms that answered, 80% use agents that suggest an action for a person to approve. Just 2% use agents with broad freedom. [1] [5]" },
+        { p: "An AI agent is software that can carry out a task in several steps, such as checking an invoice and then paying it. A survey by the Bank of England and the Financial Conduct Authority, published in October, shows how far finance has gone. Among firms that answered, 80% use agents that suggest an action for a person to approve. Just 2% use agents with broad freedom. [1]" },
         { p: "The wider technology is now ordinary. The European Banking Authority says 99% of banks in the EU and the wider European Economic Area use some form of AI, up 26 percentage points since 2023. [2] In payments, where mistakes move real money, 14% are working on agents and 5% have them running. [3]" },
         { h: "Why banks are holding back" },
         { p: "The difficulty is responsibility. If an agent sends money to the wrong account, someone must answer for it. The UK regulator's position is that responsibility stays with the firm and its senior managers. [4]" },
-        { p: "Other authorities are still asking questions. New York's financial regulator opened a consultation on 3 December with 26 questions about agents that act for customers, and wants answers by 16 February. [6]" },
+        { p: "Other authorities are still asking questions. New York's financial regulator opened a consultation on 3 December with 26 questions about agents that act for customers, and wants answers by 16 February. [5]" },
         { h: "Why it matters" },
         { p: "For customers, agents could make banking faster: disputes settled in minutes, savings moved to better rates without asking. The same speed helps criminals if an agent is tricked." },
         { p: "For banks, the savings depend on removing steps that people do today. While a person approves every action, much of the cost remains." },
@@ -204,9 +203,8 @@ window.SITE = {
       sources: [
         { t: "Bank of England and FCA, Artificial intelligence in UK financial services 2026", u: "https://www.bankofengland.co.uk/report/2026/artificial-intelligence-in-uk-financial-services-2026" },
         { t: "European Banking Authority, Innovation Trends Factsheet release, 3 December 2026", u: "https://eba.europa.eu/publications-and-media/press-releases/nearly-all-eu-banks-use-ai-tokenisation-gaining-momentum-and-preparations-quantum-related-security" },
-        { t: "Lovguiden, summary of the EBA factsheet, 3 December 2026", u: "https://www.lovguiden.dk/en/det-offentlige/eu-banktilsynsmyndighed/2026-12-03-eba-99-of-eu-banks-use-ai-and-depend-on-a-few-technology-providers" },
+        { t: "European Banking Authority, Innovation Trends Factsheet 2026, December 2026", u: "https://www.eba.europa.eu/sites/default/files/2026-12/32cc4974-3358-4712-b2ff-2b6b46565e48/EBA%20innovation%20trends%20factsheet.pdf" },
         { t: "Financial Conduct Authority, Our approach to Agentic AI, 24 November 2026", u: "https://www.fca.org.uk/firms/innovation/ai-approach/agentic-ai" },
-        { t: "Digit, breakdown of the UK survey results on agent autonomy", u: "https://www.digit.fyi/uk-ai-agents-fca/" },
         { t: "New York Department of Financial Services, request for information on agentic AI, 3 December 2026", u: "https://www.dfs.ny.gov/industry-guidance/industry-letters/il20261203-Request-for-Information-Regarding-Consumer-Facing-Agentic-AI" }
       ]
     }
