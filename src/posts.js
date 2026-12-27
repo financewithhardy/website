@@ -1,0 +1,205 @@
+// CONTENT FILE for Finance with Hardy.
+// To publish an article, add an entry at the top of `posts`. The design lives in index.html.
+// [1], [2] in the text link to that article's `sources`, in order.
+window.SITE = {
+  status: "",
+  sections: {
+    markets: { name: "Markets", about: "Interest rates, bonds, currencies and the central banks that move them." },
+    industry: { name: "Industry", about: "How industries make money, and what is changing underneath them." },
+    trade: { name: "Trade", about: "Goods, energy, tariffs and the politics that redirect them." },
+    "ai-finance": { name: "AI in finance", about: "What banks and regulators are doing with artificial intelligence." }
+  },
+  diary: [
+    { when: "21–22 Jan", what: "Bank of Japan meets", why: "It also publishes its quarterly outlook report." },
+    { when: "26–27 Jan", what: "US Federal Reserve meets", why: "First decision since officials raised their 2027 rate forecast." },
+    { when: "4 Feb", what: "ECB and Bank of England decide", why: "Four of nine Bank of England members already wanted a rise in December." },
+    { when: "16 Feb", what: "New York's AI agent consultation closes", why: "The state regulator asked 26 questions about agents that act for customers." }
+  ],
+  posts: [
+    {
+      slug: "central-banks-raise-rates",
+      section: "markets",
+      date: "2026-12-27",
+      title: "Interest rates are rising together again",
+      dek: "The US, the euro area and Japan all raised rates within nine days in December. Anyone who has to refinance a loan in 2027 should pay attention.",
+      chart: {
+        type: "towers",
+        title: "Policy rates before and after the December meetings",
+        note: "Percent. US figure is the top of the target range. Euro area is the deposit rate.",
+        rows: [
+          { l: "United States", prev: 4.0, now: 4.25 },
+          { l: "Britain", prev: 4.0, now: 4.0 },
+          { l: "Euro area", prev: 2.5, now: 2.75 },
+          { l: "Japan", prev: 1.25, now: 1.5 }
+        ]
+      },
+      body: [
+        { h: "What happened" },
+        { p: "On 9 December the US Federal Reserve raised its target range to 4–4.25%, and every voting member agreed. [1] It was the Fed's second rise of 2026. [2] Eight days later the European Central Bank lifted its deposit rate to 2.75%. [3] The next day the Bank of Japan went to about 1.5%, its third rise of the year and its highest rate in 31 years. [4]" },
+        { p: "The Bank of England, which had already raised in November, stayed at 4%, but only just. Five members voted to hold and four wanted to go to 4.25%. [9] [10]" },
+        { h: "Why they moved" },
+        { p: "The shared reason is inflation. In Europe, ECB staff expect prices to rise 3.1% in both 2026 and 2027, well above the 2% target, before easing to 2.3% in 2028. [6] The bank blames an energy shock that began in March and has lasted longer than it hoped. [7]" },
+        { p: "In America the economy is also running strongly. Fed officials now think their rate will end 2027 at 4.6%, up from the 4.1% they expected in September. [5] From today's level, that is roughly two more quarter-point rises." },
+        { h: "Why it matters" },
+        { p: "Central banks set the price of short-term money. Long-term borrowing follows its own path, and that has become expensive too. The yield on the US 10-year government bond was 4.98% on 18 December and 5.02% on 22 December. [8] [11] Lenders use that number as a starting point for mortgages, company bonds and loans to governments around the world." },
+        { p: "Three groups feel it first. Companies that borrowed cheaply years ago must replace those loans at today's rates. Governments with large debts pay more interest, which leaves less for everything else. Emerging economies, India included, face stronger competition for foreign money when safe US bonds pay about 5%." },
+        { p: "Japan deserves its own line. For years investors borrowed yen at almost no cost and bought higher-paying assets abroad. Each Japanese rise makes that trade less attractive, and money that returns to Japan has to be sold out of somewhere else." }
+      ],
+      scenarios: [
+        { k: "Most likely", t: "A slow climb", p: "The Fed raises about twice in 2027, in line with its own forecast. The ECB decides one meeting at a time. Borrowing stays expensive, and most firms cope." },
+        { k: "Better", t: "Energy gets cheaper", p: "Oil and gas prices fall, inflation follows, and central banks stop early. Bonds and rate-sensitive sectors such as property recover first." },
+        { k: "Worse", t: "Inflation sticks", p: "Prices keep rising above 3% and more increases follow. Weaker borrowers struggle to refinance and defaults pick up." }
+      ],
+      signal: "Whether the ECB's 3.1% inflation forecast for 2027 is revised up or down in March.",
+      sources: [
+        { t: "Federal Reserve, FOMC statement, 9 December 2026", u: "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" },
+        { t: "Political.org, central bank week preview, 13 December 2026", u: "https://political.org/2026/12/13/ecb-bank-of-england-and-bank-of-japan-set-to-decide-on-rate-hikes-this-week-as-nvidia-slump-and-lutnick-hearing-test-markets/" },
+        { t: "European Central Bank, monetary policy decisions, 17 December 2026 (via Banco de España)", u: "https://www.bde.es/f/webbe/GAP/Secciones/SalaPrensa/ComunicadosBCE/DecisionesPoliticaMonetaria/26/mp261217en.pdf" },
+        { t: "Hürriyet Daily News, Bank of Japan raises rates, December 2026", u: "https://www.hurriyetdailynews.com/amp/bank-of-japan-hikes-key-interest-rate-to-31-year-high-230707" },
+        { t: "Federal Reserve, economic projections, 9 December 2026", u: "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm" },
+        { t: "Dow Jones Newswires, text of the ECB decisions, 17 December 2026", u: "https://www.finanznachrichten.de/nachrichten-2026-12/70415157-dokumentation-text-zu-den-ezb-beschluessen-015.htm" },
+        { t: "IEU Monitoring, ECB statement on the energy shock, 17 December 2026", u: "https://ieu-monitoring.com/editorial/ecb-raises-key-interest-rates-by-25-basis-points-as-energy-shock-persists/1256958/" },
+        { t: "Advisor Perspectives, Treasury yields, 18 December 2026", u: "https://www.advisorperspectives.com/dshort/updates/2026/12/18/treasury-yields-snapshot-december-18-2026" },
+        { t: "Bank of England, Monetary Policy Summary and minutes, December 2026", u: "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026" },
+        { t: "StockAnalysis, Bank Rate by decision in 2026", u: "https://stockanalysis.com/news/bank-of-england-holds-rates-december-2026/" },
+        { t: "Kalkine, US 10-year yield, December 2026", u: "https://kalkine.com.au/news/economic-news/why-has-the-10-year-us-yield-held-at-502-after-an-encouraging-20-year-auction" }
+      ]
+    },
+    {
+      slug: "memory-chip-boom",
+      section: "industry",
+      date: "2026-12-27",
+      title: "Nearly four-fifths of this year's chip boom is memory",
+      dek: "Global chip sales are set to more than double in 2026. Take out one product and the picture looks far calmer.",
+      chart: {
+        type: "stack",
+        title: "World chip sales by type",
+        note: "Billions of US dollars. 2026 and 2027 are WSTS forecasts.",
+        keys: ["Memory", "Logic", "All other"],
+        rows: [
+          { l: "2025", parts: [230, 300, 266], total: "796" },
+          { l: "2026", parts: [1023, 464, 316], total: "1,803" },
+          { l: "2027", parts: [1535, 691, 373], total: "2,599" }
+        ]
+      },
+      body: [
+        { h: "What happened" },
+        { p: "World Semiconductor Trade Statistics, the body that counts the industry's sales, now expects the chip market to reach $1.8 trillion in 2026, up 126.6% in a single year. It sees $2.6 trillion in 2027. The 2026 figure is about $292 billion higher than its own forecast from the spring. [1]" },
+        { h: "The number inside the number" },
+        { p: "Memory chips, which store data, are forecast to grow from $230 billion to $1,023 billion this year. [1] By our calculation that is about 79% of all the growth in the industry. Without memory, chip sales would still rise by a healthy 38%, though nobody would call it a doubling." },
+        { p: "The reason is artificial intelligence. AI data centres need huge amounts of fast memory, and makers cannot expand quickly. So buyers pay more for each chip. WSTS says higher selling prices, as well as higher demand, are behind the jump. [1]" },
+        { h: "Why it matters" },
+        { p: "Growth that comes from price behaves differently from growth that comes from volume. When supply catches up, prices can fall quickly, and memory has a long history of booms followed by gluts." },
+        { p: "Someone also pays the bill. Phones, laptops, cars and servers all use memory. Their makers must accept thinner profits, raise prices or put less memory in each product." },
+        { p: "The gains are uneven across the map. WSTS expects sales in the Americas to rise 160% in 2026 and in Asia Pacific 120%, against 85% in Europe and 54% in Japan. [1]" },
+        { h: "Not everyone is convinced" },
+        { p: "Some analysts think the 2027 forecast of 44% growth is too high. One published critique points out that memory and logic chips account for about 93% of the extra revenue WSTS added to its 2027 forecast since June, so the outlook leans heavily on AI spending. [2]" }
+      ],
+      scenarios: [
+        { k: "Most likely", t: "Growth slows but continues", p: "AI spending carries on through 2027. Memory prices stop climbing in the second half as new supply arrives." },
+        { k: "Better", t: "AI spreads to devices", p: "Phones and PCs with built-in AI need more memory, so demand widens beyond a handful of data centre owners." },
+        { k: "Worse", t: "A familiar bust", p: "Large technology companies trim spending just as new factories open. Prices fall sharply and memory makers' profits go with them." }
+      ],
+      signal: "Spending plans from the largest cloud companies in their next quarterly results.",
+      sources: [
+        { t: "WSTS, Autumn 2026 semiconductor market forecast, 1 December 2026", u: "https://www.wsts.org/esraCMS/extension/media/f/WST/7884/WSTS-Autumn-FC-Release-2026-12-01-draft.pdf" },
+        { t: "24/7 Wall St., critique of the WSTS 2027 forecast, 8 December 2026", u: "https://247wallst.com/technology-3/2026/12/08/semiconductor-growth-in-2027-wont-meet-wsts-forecast-of-44-1/" }
+      ]
+    },
+    {
+      slug: "ai-goods-carry-world-trade",
+      section: "trade",
+      date: "2026-12-27",
+      title: "One-seventh of world trade is driving nearly half its growth",
+      dek: "Chips and servers have covered for a severe energy shock. That makes global trade look sturdier than it is.",
+      chart: {
+        type: "bars",
+        title: "AI-related goods in world trade, first half of 2026",
+        note: "Percent, by value.",
+        rows: [
+          { l: "Share of all goods trade", v: 14.8, t: "14.8%" },
+          { l: "Share of the growth", v: 47, t: "47%", hi: 1 }
+        ],
+        max: 60
+      },
+      body: [
+        { h: "What happened" },
+        { p: "In March the World Trade Organization expected goods trade to grow 1.9% in 2026. In October it roughly doubled that to 3.9%, and it forecasts 4.1% for 2027. [1] [2] The upgrade came during a year of conflict in the Middle East and new trade barriers." },
+        { p: "The explanation is a narrow group of products: chips, servers and the equipment around them. Trade in these AI-related goods grew 67% in the first half of 2026. They made up 14.8% of goods trade by value and 47% of its growth. [1] [3]" },
+        { h: "The regions tell the real story", c: {
+          type: "bars", title: "Expected change in goods exports, 2026", note: "Percent, by volume. WTO forecast, October 2026.", max: 20, div: 1,
+          rows: [
+            { l: "Asia", v: 9.9, t: "+9.9%", hi: 1 },
+            { l: "North America", v: 5.7, t: "+5.7%" },
+            { l: "Africa", v: 5.6, t: "+5.6%" },
+            { l: "South America", v: 3.4, t: "+3.4%" },
+            { l: "Europe", v: -0.1, t: "−0.1%" },
+            { l: "Middle East", v: -17.2, t: "−17.2%" }
+          ] } },
+        { p: "Asia adds about four percentage points to world trade growth, which is more than the entire 3.9% total. The Middle East subtracts from it. Its crude oil exports fell 24% in the first half of the year and its liquefied gas exports fell 47%. [2]" },
+        { p: "Europe is close to standing still. It sells about 35% of the world's exports but only around 10% of the AI-related goods that are growing. [2]" },
+        { h: "Why it matters" },
+        { p: "A total can hide a dependency. If companies slow their AI spending, trade loses its main engine while the energy damage remains. The WTO names this as a key risk. [2]" },
+        { p: "Trade barriers add friction as well. By the end of June, import barriers added since 2009 covered 29.6% of what G20 countries buy from abroad. In November the WTO said the pile of such measures was the largest since it began counting in 2009. [4] Countries that joined the electronics supply chain are gaining. Countries that export energy through disrupted routes, or older manufactured goods, are not." }
+      ],
+      scenarios: [
+        { k: "Most likely", t: "Steady but lopsided", p: "Trade grows around 4% in 2027, close to the WTO forecast, with Asia far ahead of everyone else." },
+        { k: "Better", t: "Energy routes reopen", p: "Middle East exports recover, fuel costs fall and growth spreads to more regions and products." },
+        { k: "Worse", t: "Two engines stall", p: "AI investment cools while energy exports stay blocked. Trade growth falls back towards the 1.9% first forecast for 2026." }
+      ],
+      signal: "New export orders. The WTO's December reading was still above normal but had cooled since July, which can point to slower trade ahead. [5]",
+      sources: [
+        { t: "WTO, Global Trade Outlook and Statistics, October 2026 summary", u: "https://www.wto.org/english/res_e/publications_e/global-trade-outlook-and-statistics_execsum_e.htm" },
+        { t: "Third World Network, report on the WTO forecast, October 2026", u: "https://twn.my/title2/wto.info/2026/ti261011.htm" },
+        { t: "WTO, Global Trade Outlook and Statistics, October 2026 full report", u: "https://www.wto.org/english/res_e/booksp_e/gtos1026_e.pdf" },
+        { t: "WTO, report on G20 trade measures, 23 November 2026", u: "https://wto.org/english/news_e/news26_e/tmg20_23nov26_559_e.htm" },
+        { t: "WTO, Goods Trade Barometer, 11 December 2026", u: "https://www.wto.org/english/news_e/news26_e/wtoi_11dec26_584_e.htm" }
+      ]
+    },
+    {
+      slug: "banks-ai-agents",
+      section: "ai-finance",
+      date: "2026-12-27",
+      title: "Banks have hired AI agents. Few let them act alone",
+      dek: "Four in five UK firms surveyed use agents that recommend. Only one in fifty lets them decide broadly. The gap is about who takes the blame.",
+      chart: {
+        type: "bars",
+        title: "How much freedom UK financial firms give AI agents",
+        note: "Percent of firms answering. Firms could report more than one type.",
+        max: 100,
+        rows: [
+          { l: "Recommends, a person acts", v: 80, t: "80%" },
+          { l: "Acts within fixed rules", v: 46, t: "46%" },
+          { l: "Acts, with some approvals", v: 22, t: "22%" },
+          { l: "Broad freedom to act", v: 2, t: "2%", hi: 1 }
+        ]
+      },
+      body: [
+        { h: "What happened" },
+        { p: "An AI agent is software that can carry out a task in several steps, such as checking an invoice and then paying it. A survey by the Bank of England and the Financial Conduct Authority, published in October, shows how far finance has gone. Among firms that answered, 80% use agents that suggest an action for a person to approve. Just 2% use agents with broad freedom. [1] [5]" },
+        { p: "The wider technology is now ordinary. The European Banking Authority says 99% of banks in the EU and the wider European Economic Area use some form of AI, up 26 percentage points since 2023. [2] In payments, where mistakes move real money, 14% are working on agents and 5% have them running. [3]" },
+        { h: "Why banks are holding back" },
+        { p: "The difficulty is responsibility. If an agent sends money to the wrong account, someone must answer for it. The UK regulator's position is that responsibility stays with the firm and its senior managers. [4]" },
+        { p: "Other authorities are still asking questions. New York's financial regulator opened a consultation on 3 December with 26 questions about agents that act for customers, and wants answers by 16 February. [6]" },
+        { h: "Why it matters" },
+        { p: "For customers, agents could make banking faster: disputes settled in minutes, savings moved to better rates without asking. The same speed helps criminals if an agent is tricked." },
+        { p: "For banks, the savings depend on removing steps that people do today. While a person approves every action, much of the cost remains." },
+        { p: "There is a quieter risk too. The European regulator warns that many banks rely on the same few technology providers. [2] One failure could reach a large part of the system at once." }
+      ],
+      scenarios: [
+        { k: "Most likely", t: "Freedom by small steps", p: "Firms let agents finish low-value, reversible tasks alone and keep people in charge of payments and lending." },
+        { k: "Better", t: "Clear rules arrive", p: "Regulators agree how to identify an agent and who pays when it errs. Banks then expand with confidence." },
+        { k: "Worse", t: "A public failure", p: "An agent causes a visible loss at a large firm. Regulators tighten quickly and projects are frozen across the industry." }
+      ],
+      signal: "What New York's regulator does after its consultation closes on 16 February.",
+      sources: [
+        { t: "Bank of England and FCA, Artificial intelligence in UK financial services 2026", u: "https://www.bankofengland.co.uk/report/2026/artificial-intelligence-in-uk-financial-services-2026" },
+        { t: "European Banking Authority, Innovation Trends Factsheet release, 3 December 2026", u: "https://eba.europa.eu/publications-and-media/press-releases/nearly-all-eu-banks-use-ai-tokenisation-gaining-momentum-and-preparations-quantum-related-security" },
+        { t: "Lovguiden, summary of the EBA factsheet, 3 December 2026", u: "https://www.lovguiden.dk/en/det-offentlige/eu-banktilsynsmyndighed/2026-12-03-eba-99-of-eu-banks-use-ai-and-depend-on-a-few-technology-providers" },
+        { t: "Financial Conduct Authority, Our approach to Agentic AI, 24 November 2026", u: "https://www.fca.org.uk/firms/innovation/ai-approach/agentic-ai" },
+        { t: "Digit, breakdown of the UK survey results on agent autonomy", u: "https://www.digit.fyi/uk-ai-agents-fca/" },
+        { t: "New York Department of Financial Services, request for information on agentic AI, 3 December 2026", u: "https://www.dfs.ny.gov/industry-guidance/industry-letters/il20261203-Request-for-Information-Regarding-Consumer-Facing-Agentic-AI" }
+      ]
+    }
+  ]
+};
