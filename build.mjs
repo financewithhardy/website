@@ -15,6 +15,8 @@ const w = {};
 vm.runInNewContext(fs.readFileSync('src/posts.js', 'utf8'), { window: w });
 const S = w.SITE;
 S.status = C.status || '';
+const MK = fs.existsSync('src/markets.js') ? fs.readFileSync('src/markets.js', 'utf8') : '';
+vm.runInNewContext(MK, { window: w });
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const json = o => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -45,7 +47,7 @@ const render = hash => {
   const els = {};
   const el = i => els[i] ??= { innerHTML: '', textContent: '', hidden: false, value: '', addEventListener() {}, querySelector: () => null };
   const document = { getElementById: el, querySelectorAll: () => [], title: '' };
-  vm.runInNewContext(app, { window: { SITE: S }, document, location: { hash: hash === 'home' ? '' : '#' + hash }, addEventListener() {}, scrollTo() {} });
+  vm.runInNewContext(app, { window: { SITE: S, MARKETS: w.MARKETS }, document, location: { hash: hash === 'home' ? '' : '#' + hash }, addEventListener() {}, scrollTo() {} });
   return { els, title: document.title };
 };
 
@@ -107,6 +109,8 @@ const page = (hash, root, notFound) => {
   let js = "document.getElementById('today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});";
   js += '\n' + app.match(/\/\*fest\*\/([\s\S]*?)\/\*\/fest\*\//)[1];
   if (hash === 'home') js += "\ndocument.querySelectorAll('[data-until]').forEach(x=>{if(Date.now()>new Date(x.dataset.until+'T23:59'))x.textContent='Date to come'});";
+  if (hash === 'home' && w.MARKETS) js += '\n' + app.match(/\/\*pulse\*\/([\s\S]*?)\/\*\/pulse\*\//)[1];
+  h = h.replace('<script src="markets.js"></script>\n', hash === 'home' && w.MARKETS ? m => m : '');
   if (hash === 'search') {
     const idx = S.posts.map(p => [p.title, p.dek, S.sections[p.section].name, ...p.body.map(b => (b.h || '') + ' ' + (b.p || '')), ...p.scenarios.map(s => s.t + ' ' + s.p)].join(' ').toLowerCase());
     js += `
@@ -125,6 +129,7 @@ for (const k of Object.keys(dir)) page(k, '../'.repeat(dir[k].split('/').length 
 page('about', URL_ ? new URL(URL_ + '/').pathname : '', true);
 fs.cpSync('src/fonts', OUT + '/fonts', { recursive: true });
 for (const f of fs.readdirSync('assets')) fs.copyFileSync('assets/' + f, OUT + '/' + f);
+if (w.MARKETS) put('markets.js', MK);
 put('.nojekyll', '');
 if (URL_) {
   put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.entries(dir).filter(([k]) => k !== 'search').map(([k, d]) => {

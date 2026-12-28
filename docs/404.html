@@ -143,6 +143,28 @@ nav a[aria-current]{border-color:var(--hi);color:var(--hi)}
 .then h3{font-size:23px;font-weight:700;margin:3px 0 6px}.then .g3 p:last-child{font-size:16px;line-height:1.45}
 @media(max-width:860px){.open .top,.then .g3{grid-template-columns:minmax(0,1fr)}.open .top{padding-block:26px 28px}}
 @media(max-width:600px){.rates .mv,.rates .ch{display:none}.rates thead :first-child{width:42%}.rates thead :last-child{width:30%}.rates .now small:not(.up){color:var(--dim)}.rates .now{font-size:22px}.rates .now small{display:block;font:500 13px/1.35 var(--mono)}.rates td{font-size:13px}}
+/* Market pulse: official daily figures, one chart and a list to choose from */
+.pulse{--up:light-dark(#1f6a61,#6fc7b9);--dn:light-dark(#a23c3c,#f19a96);--mono:"IBM Plex Mono",Menlo,monospace;padding-block:40px 36px;border-bottom:1px solid var(--rule)}
+.pulse .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 28px;margin-bottom:22px}
+.pulse h2{font-size:clamp(32px,4vw,46px);font-weight:900}.pulse h3{font-size:26px;font-weight:700}
+.pulse .g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px}
+.pulse .ft{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:12px 20px}
+.pulse .fv{margin-top:4px}.pulse .fv b{font:600 24px/1.2 var(--mono);margin-right:8px}.pulse .fv .pc{font-size:.6em;margin-left:2px}
+.pulse .seg{display:flex;border:1px solid var(--ink)}.pulse .seg button{min-height:44px;padding:0 14px;border:0;background:none;color:inherit;font-size:14px;font-weight:600;cursor:pointer}.pulse .seg button+button{border-left:1px solid var(--ink)}.pulse .seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pulse .cw{position:relative;margin-top:14px;touch-action:pan-y;cursor:crosshair}.pulse svg{display:block;width:100%;height:330px}
+.pulse svg text{font:13px var(--mono);fill:var(--mute)}.pulse .gr{stroke:var(--hair)}.pulse .ln{fill:none;stroke:var(--hi);stroke-width:2;stroke-linejoin:round}.pulse .ar{fill:var(--hi);opacity:.09}.pulse .end{fill:var(--hi);stroke:var(--bg);stroke-width:2}.pulse .cr{stroke:var(--ink)}
+.pulse .tip{position:absolute;top:0;background:var(--ink);color:var(--bg);font:500 13px/1.3 var(--ui);padding:6px 10px;pointer-events:none;white-space:nowrap}
+.pulse .why{border-top:1px solid var(--hair);padding-top:12px;margin-top:10px}
+.pulse table{width:100%;border-collapse:collapse;font-family:var(--ui)}.pulse table+table{margin-top:24px}
+.pulse thead th{font-size:13px;font-weight:500;color:var(--mute);text-align:right;padding:0 0 6px;border-bottom:1px solid var(--rule);width:28%}.pulse thead th:first-child{width:44%;text-align:left;font-size:15px;font-weight:700;color:var(--ink)}
+.pulse tbody tr{border-bottom:1px solid var(--hair);cursor:pointer}.pulse tbody tr:hover{background:var(--soft)}.pulse .on{background:var(--soft);box-shadow:inset 0 -2px var(--hi)}
+.pulse td{text-align:right;font:500 15px/1.3 var(--mono)}.pulse tbody th{text-align:left}.pulse td:last-child,.pulse thead th:last-child{padding-right:8px}
+.pulse td button,.pulse th button{width:100%;min-height:46px;padding:0 0 0 8px;border:0;background:none;color:inherit;text-align:left;font-size:15px;font-weight:500;cursor:pointer}.pulse .on button{font-weight:700}
+.pulse .mvt{font:500 14px/1.3 var(--mono);white-space:nowrap}.pulse .mvt i{font-style:normal;font-size:10px;margin-right:5px;vertical-align:1px}.pulse .mvt.up{color:var(--up)}.pulse .mvt.dn{color:var(--dn)}
+.pulse .note{font:13px/1.5 var(--ui);color:var(--mute);margin-top:22px;max-width:110ch}.pulse .old{border:2px solid var(--mark);font:600 15px/1.4 var(--ui);padding:10px 14px;margin-bottom:20px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:860px){.pulse .g{grid-template-columns:minmax(0,1fr);gap:30px}.pulse svg{height:250px}}
+@media(max-width:600px){.pulse .seg{width:100%}.pulse .seg button{flex:1;padding:0 6px}.pulse thead th{width:25%}.pulse thead th:first-child{width:37%}.pulse thead th:last-child{width:38%}.pulse td .mvt{font-size:13px}}
 figure{margin:0}figcaption b{display:block;font-size:16px;line-height:1.3}figcaption span{display:block;line-height:1.4;margin-top:3px;font-size:13px;color:var(--mute)}
 .tow{background:var(--claret);color:#fff;padding:24px clamp(16px,3vw,34px) 20px;display:flex;flex-direction:column;gap:20px}
 .tow figcaption span{color:#f3d9df}
