@@ -22,6 +22,8 @@
 @font-face{font-family:"Frank Ruhl Libre";src:url(fonts/frank-ruhl-libre.woff2) format("woff2");font-weight:300 900;font-display:swap}
 @font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:"Libre Franklin";src:url(fonts/libre-franklin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-600.woff2) format("woff2");font-weight:600;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#161213);--ink:light-dark(#17120f,#f1ebe6);--mute:light-dark(#5c544f,#b8ada6);--rule:light-dark(#17120f,#6b5f5a);--hair:light-dark(#d5cecb,#3d3334);--claret:light-dark(#7a1230,#6a1430);--hi:light-dark(#7a1230,#ec7d97);--bar:light-dark(#b9afab,#6f6361);--soft:light-dark(#f3efee,#221b1c);--mark:#ffd54a;--head:"Frank Ruhl Libre",Georgia,serif;--text:"Source Serif 4",Georgia,serif;--ui:"Libre Franklin",Arial,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -81,7 +83,7 @@ main .next,main .fut{padding-bottom:84px}
 .tow .c{animation:up 1.4s cubic-bezier(.2,.7,.2,1) both}.tow .c:nth-child(2){animation-delay:.18s}.tow .c:nth-child(3){animation-delay:.36s}.tow .c:nth-child(4){animation-delay:.54s}
 .hero::before,.next::before,.fut::before{animation:drift 48s linear infinite}
 .tow::before,.seal::before{animation:turn 60s linear infinite}.tick{animation:slip 60s linear infinite}
-.lead .tx>*,.hero h1,.hero .dek{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}.lead .tx>:nth-child(2),.hero h1{animation-delay:.08s}.lead .tx>:nth-child(3),.hero .dek{animation-delay:.18s}.lead .tx>:nth-child(4){animation-delay:.28s}
+.open .tx>*,.hero h1,.hero .dek{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}.open .tx>:nth-child(2),.hero h1{animation-delay:.08s}.open .tx>:nth-child(3),.hero .dek{animation-delay:.18s}.open .tx>:nth-child(n+4){animation-delay:.28s}
 .seal b,.seal span{animation:rise .7s .25s both}
 @supports (animation-timeline:view()){
 .bars i,.stk .bar{animation:across linear both;animation-timeline:view();animation-range:entry 20% cover 32%}
@@ -118,10 +120,34 @@ nav a[aria-current]{border-color:var(--hi);color:var(--hi)}
 </header>
 
 <style>
-.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;padding-block:28px 34px;align-items:stretch}
-.lead .tx{display:flex;flex-direction:column;gap:14px;align-self:center}
-.lead h1{font-size:clamp(34px,4.4vw,56px);font-weight:900;letter-spacing:-.015em}
-.lead p.d{font-size:19px;line-height:1.5}
+/* Homepage hero: lead story, central bank rates and the lead story's three futures */
+.open{--navy:#101c2c;--gold:#c49a52;--pale:#d8dfe8;--dim:#a9b6c6;--mono:"IBM Plex Mono",Menlo,monospace;background:var(--navy);color:#fff}
+.open .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px 56px;align-items:center;padding-block:38px 34px}
+.open .who{font:600 15px/1.45 var(--ui);color:var(--pale);text-wrap:balance}
+.open .k{color:var(--gold);margin-top:24px}.open .k a:hover,.open h1 a:hover{color:#fff}
+.open h1{font-size:clamp(36px,3.5vw,50px);font-weight:700;margin-top:8px;word-spacing:.06em}
+.open .d{font-size:18px;line-height:1.5;color:var(--pale);margin-top:14px}
+.open .go{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;margin-top:22px;background:var(--gold);color:var(--navy);font:700 16px/1.2 var(--ui);text-decoration:none;transition:background .2s}.open .go:hover{background:#d9b06a;color:var(--navy)}
+.open .m{color:var(--dim)}.open .tx .m{margin-top:14px}
+.rates{width:100%;table-layout:fixed;border-collapse:collapse;font-family:var(--ui)}
+.rates caption{text-align:left;font-weight:700;font-size:16px;line-height:1.3;padding-bottom:14px}
+.rates th,.rates td{padding:13px 0;border-bottom:1px solid #2c3b50;text-align:right;vertical-align:middle}
+.rates thead th{font-weight:500;font-size:13px;line-height:1.35;color:var(--dim);padding:0 0 9px;border-color:#4a5a70;vertical-align:bottom}
+.rates thead :first-child{width:28%}.rates thead .mv{width:28%}.rates thead .ch{width:11%;font-size:13px}.rates thead :last-child{width:17%}.rates tr>:first-child{text-align:left}.rates tbody tr:last-child>*{border:0}
+.rates tbody th{font-weight:700;font-size:16px;line-height:1.25}.rates tbody th small{display:block;font-weight:400;font-size:13px;line-height:1.35;color:var(--dim);margin-top:2px}
+.rates td{font:500 14px/1.3 var(--mono);color:var(--pale)}.rates .now{font-weight:600;font-size:24px;color:#fff}.rates .ch{font-size:16px;color:var(--dim)}.rates .up{color:var(--gold)}
+.rates .mv{text-align:left;padding-right:16px}.rates .now small{display:none}
+.dot{display:block;position:relative;height:28px;margin-inline:8px;background:repeating-linear-gradient(90deg,#3a4a60 0 1px,transparent 1px 20%);border-right:1px solid #3a4a60}
+.dot i{position:absolute;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#fff}.dot .was{width:12px;height:12px;margin:-6px;background:var(--navy);border:2px solid var(--dim)}.dot .rise{background:var(--gold)}
+.rn{font:13px/1.45 var(--ui);color:var(--dim);margin-top:12px}
+.then{background:light-dark(#f4f1e9,#221b1c);color:light-dark(#101c2c,#f1ebe6);padding-block:26px 30px}
+.then h2{font:700 18px/1.3 var(--ui);word-spacing:0;margin-bottom:16px}
+.then .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 36px}
+.then .g3>div{border-top:1px solid #8b98a8;padding-top:12px}.then .g3>div:first-child{border-top:3px solid var(--gold,#c49a52);padding-top:10px}
+.then .m{font-weight:600;color:light-dark(#4f5d6e,#b8ada6)}.then .g3>div:first-child .m{color:light-dark(#7a5716,#d9b06a)}
+.then h3{font-size:23px;font-weight:700;margin:3px 0 6px}.then .g3 p:last-child{font-size:16px;line-height:1.45}
+@media(max-width:860px){.open .top,.then .g3{grid-template-columns:minmax(0,1fr)}.open .top{padding-block:26px 28px}}
+@media(max-width:600px){.rates .mv,.rates .ch{display:none}.rates thead :first-child{width:42%}.rates thead :last-child{width:30%}.rates .now small:not(.up){color:var(--dim)}.rates .now{font-size:22px}.rates .now small{display:block;font:500 13px/1.35 var(--mono)}.rates td{font-size:13px}}
 figure{margin:0}figcaption b{display:block;font-size:16px;line-height:1.3}figcaption span{display:block;line-height:1.4;margin-top:3px;font-size:13px;color:var(--mute)}
 .tow{background:var(--claret);color:#fff;padding:24px clamp(16px,3vw,34px) 20px;display:flex;flex-direction:column;gap:20px}
 .tow figcaption span{color:#f3d9df}
@@ -139,11 +165,11 @@ figure{margin:0}figcaption b{display:block;font-size:16px;line-height:1.3}figcap
 .stk .bar{display:flex;height:30px;gap:2px}.stk .bar s{background:var(--bar)}.stk .bar s:nth-child(1){background:var(--hi)}.stk .bar s:nth-child(2){background:light-dark(#4a403c,#cfc4be)}
 .stk .ky{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px}.stk .ky span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;background:var(--bar)}
 .stk .ky span:nth-child(1)::before{background:var(--hi)}.stk .ky span:nth-child(2)::before{background:light-dark(#4a403c,#cfc4be)}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;padding-block:26px 40px}.three::before{content:"";position:absolute;inset:0 20px auto;border-top:1px solid var(--rule)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;padding-block:26px 40px}
 .three article{padding-inline:24px;border-left:1px solid var(--hair);display:grid;grid-template-rows:auto auto auto 1fr;gap:10px;align-content:start}
 .three article:first-child{padding-left:0;border:0}.three article:last-child{padding-right:0}
 .three h2{font-size:27px;font-weight:700}.three figure{margin-top:10px;padding-top:14px;border-top:1px solid var(--hair);align-self:end}
-@media(max-width:860px){.lead,.three{grid-template-columns:minmax(0,1fr)}.lead{gap:24px}.three{padding-block:0 24px}.three article,.three article:first-child,.three article:last-child{padding:24px 0;border:0;border-bottom:1px solid var(--hair)}.three article:last-child{border:0}}
+@media(max-width:860px){.three{grid-template-columns:minmax(0,1fr)}.three{padding-block:0 24px}.three article,.three article:first-child,.three article:last-child{padding:24px 0;border:0;border-bottom:1px solid var(--hair)}.three article:last-child{border:0}}
 .next{background:var(--claret);color:#fff;padding-block:44px 48px}
 .next h2{font-size:clamp(32px,4.4vw,50px);font-weight:900}.next .in{font-size:18px;max-width:60ch;margin-top:10px;color:#f7e4e8}
 .next a:hover{color:var(--mark)}
@@ -161,7 +187,11 @@ figure{margin:0}figcaption b{display:block;font-size:16px;line-height:1.3}figcap
 <main id="main" tabindex="-1">
 
   <div id="v-home">
-    <section class="w lead" id="lead"><div class="tx"><p class="k"><a href="markets/">Markets</a></p><h1 class="t"><a href="articles/central-banks-raise-rates/">Interest rates are rising together again</a></h1><p class="d">The US, the euro area and Japan all raised rates within nine days in December. Anyone who has to refinance a loan in 2027 should pay attention.</p><p class="m">27 December 2026, 2 minute read</p></div><figure class="tow"><figcaption><b>Policy rates before and after the December meetings</b><span>US figure is the top of the target range. Euro area is the deposit rate. Changes are in percentage points.</span></figcaption><div class="g"><div class="c"><b>4.25<em>%</em></b><i style="height:4.821600771456123%"></i><u style="height:77.14561234329797%"></u></div><div class="c"><b>4.00<em>%</em></b><i style="height:0%"></i><u style="height:77.14561234329797%"></u></div><div class="c"><b>2.75<em>%</em></b><i style="height:4.821600771456123%"></i><u style="height:48.216007714561236%"></u></div><div class="c"><b>1.50<em>%</em></b><i style="height:4.821600771456123%"></i><u style="height:24.108003857280618%"></u></div></div><div class="ls"><span>United States<small>up 0.25 points</small></span><span>Britain<small>no change</small></span><span>Euro area<small>up 0.25 points</small></span><span>Japan<small>up 0.25 points</small></span></div></figure></section>
+    <section class="open"><div class="w top">
+      <div class="tx" id="lead"><p class="who">Financial intelligence on markets, industry, trade and AI in finance.</p><p class="k">Lead story: <a href="markets/">Markets</a></p><h1 class="t"><a href="articles/central-banks-raise-rates/">Interest rates are rising together again</a></h1><p class="d">The US, the euro area and Japan all raised rates within nine days in December. Anyone who has to refinance a loan in 2027 should pay attention.</p><a class="go" href="articles/central-banks-raise-rates/">Read the analysis</a><p class="m">By Hardik Grover, 27 December 2026</p></div>
+      <div id="rates"><table class="rates"><caption>Central bank rates</caption><thead><tr><th scope="col">Central bank</th><th scope="col" class="mv">Move, on a 0–5% scale</th><th scope="col">Rate now</th><th scope="col" class="ch">Change</th><th scope="col">Next decision</th></tr></thead><tbody><tr><th scope="row">United States<small>Federal Reserve</small></th><td class="mv"><span class="dot" aria-hidden="true"><i class="was" style="left:80%"></i><i class="rise" style="left:85%"></i></span></td><td class="now">4.25<small class="up">+0.25</small></td><td class="ch up">+0.25</td><td data-until="2027-01-27">26–27 Jan</td></tr><tr><th scope="row">Britain<small>Bank of England</small></th><td class="mv"><span class="dot" aria-hidden="true"><i style="left:80%"></i></span></td><td class="now">4.00<small>0.00</small></td><td class="ch">0.00</td><td data-until="2027-02-04">4 Feb</td></tr><tr><th scope="row">Euro area<small>European Central Bank</small></th><td class="mv"><span class="dot" aria-hidden="true"><i class="was" style="left:50%"></i><i class="rise" style="left:55.00000000000001%"></i></span></td><td class="now">2.75<small class="up">+0.25</small></td><td class="ch up">+0.25</td><td data-until="2027-02-04">4 Feb</td></tr><tr><th scope="row">Japan<small>Bank of Japan</small></th><td class="mv"><span class="dot" aria-hidden="true"><i class="was" style="left:25%"></i><i class="rise" style="left:30%"></i></span></td><td class="now">1.50<small class="up">+0.25</small></td><td class="ch up">+0.25</td><td data-until="2027-01-22">21–22 Jan</td></tr></tbody></table><p class="rn">Percent, as of 18 December 2026. US figure is the top of the target range; euro area is the deposit rate. Changes are in points. Sources: Federal Reserve, Bank of England, ECB, Bank of Japan.</p></div>
+    </div></section>
+    <section class="then"><div class="w"><h2>What could happen next</h2><div class="g3" id="then"><div><p class="m">Most likely</p><h3>A slow climb</h3><p>The Fed raises about twice in 2027, in line with its own forecast. The ECB decides one meeting at a time. Borrowing stays expensive, and most firms cope.</p></div><div><p class="m">Better</p><h3>Energy gets cheaper</h3><p>Oil and gas prices fall, inflation follows, and central banks stop early. Bonds and rate-sensitive sectors such as property recover first.</p></div><div><p class="m">Worse</p><h3>Inflation sticks</h3><p>Prices keep rising above 3% and more increases follow. Weaker borrowers struggle to refinance and defaults pick up.</p></div></div></div></section>
     <section class="w three" id="three"><article><p class="k"><a href="industry/">Industry</a></p><h2 class="t"><a href="articles/memory-chip-boom/">Nearly four-fifths of this year’s chip boom is memory</a></h2><p>Global chip sales are set to more than double in 2026. Take out one product and the picture looks far calmer.</p><figure><figcaption><b>World chip sales by type</b><span>Billions of US dollars. 2026 and 2027 are WSTS forecasts.</span></figcaption><div class="bars stk"><div class="ky"><span>Memory</span><span>Logic</span><span>All other</span></div><div class="r"><span>2025<b>$796bn</b></span><div class="bar" style="width:30.627164293959215%" role="img" aria-label="Memory 230 billion, Logic 300 billion, All other 266 billion"><s style="flex:230"></s><s style="flex:300"></s><s style="flex:266"></s></div></div><div class="r"><span>2026<b>$1,803bn</b></span><div class="bar" style="width:69.37283570604077%" role="img" aria-label="Memory 1023 billion, Logic 464 billion, All other 316 billion"><s style="flex:1023"></s><s style="flex:464"></s><s style="flex:316"></s></div></div><div class="r"><span>2027<b>$2,599bn</b></span><div class="bar" style="width:100%" role="img" aria-label="Memory 1535 billion, Logic 691 billion, All other 373 billion"><s style="flex:1535"></s><s style="flex:691"></s><s style="flex:373"></s></div></div></div></figure></article><article><p class="k"><a href="trade/">Trade</a></p><h2 class="t"><a href="articles/ai-goods-carry-world-trade/">One-seventh of world trade is driving nearly half its growth</a></h2><p>Chips and servers have covered for a severe energy shock. That makes global trade look sturdier than it is.</p><figure><figcaption><b>AI-related goods in world trade, first half of 2026</b><span>Percent, by value.</span></figcaption><div class="bars"><div class="r"><span>Share of all goods trade<b>14.8%</b></span><div class="tr"><i style="left:0%;width:24.666666666666668%"></i></div></div><div class="r hi"><span>Share of the growth<b>47%</b></span><div class="tr"><i style="left:0%;width:78.33333333333333%"></i></div></div></div></figure></article><article><p class="k"><a href="ai-finance/">AI in finance</a></p><h2 class="t"><a href="articles/banks-ai-agents/">Banks have hired AI agents. Few let them act alone</a></h2><p>Four in five UK firms surveyed use agents that recommend. Only one in fifty lets them decide broadly. The gap is about who takes the blame.</p><figure><figcaption><b>How much freedom UK financial firms give AI agents</b><span>Percent of firms answering. Firms could report more than one type.</span></figcaption><div class="bars"><div class="r"><span>Recommends, a person acts<b>80%</b></span><div class="tr"><i style="left:0%;width:80%"></i></div></div><div class="r"><span>Acts within fixed rules<b>46%</b></span><div class="tr"><i style="left:0%;width:46%"></i></div></div><div class="r"><span>Acts, with some approvals<b>22%</b></span><div class="tr"><i style="left:0%;width:22%"></i></div></div><div class="r hi"><span>Broad freedom to act<b>2%</b></span><div class="tr"><i style="left:0%;width:2%"></i></div></div></div></figure></article></section>
     <section class="next"><div class="w">
       <h2>What happens next</h2>
@@ -224,6 +254,7 @@ footer ul{display:flex;flex-wrap:wrap;gap:0 22px;list-style:none;margin:0;paddin
 
 <script>
 document.getElementById('today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+document.querySelectorAll('[data-until]').forEach(x=>{if(Date.now()>new Date(x.dataset.until+'T23:59'))x.textContent='Date to come'});
 </script>
 </body>
 </html>

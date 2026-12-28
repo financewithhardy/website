@@ -105,6 +105,7 @@ const page = (hash, root, notFound) => {
   h = h.replace(/<title>[\s\S]*?<meta name="description"[^>]*>/, () => head.join('\n'));
 
   let js = "document.getElementById('today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});";
+  if (hash === 'home') js += "\ndocument.querySelectorAll('[data-until]').forEach(x=>{if(Date.now()>new Date(x.dataset.until+'T23:59'))x.textContent='Date to come'});";
   if (hash === 'search') {
     const idx = S.posts.map(p => [p.title, p.dek, S.sections[p.section].name, ...p.body.map(b => (b.h || '') + ' ' + (b.p || '')), ...p.scenarios.map(s => s.t + ' ' + s.p)].join(' ').toLowerCase());
     js += `

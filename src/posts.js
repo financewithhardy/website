@@ -15,6 +15,17 @@ window.SITE = {
     { when: "4 Feb", what: "ECB and Bank of England decide", why: "Four of nine Bank of England members already wanted a rise in December." },
     { when: "16 Feb", what: "New York's AI agent consultation closes", why: "The state regulator asked 26 questions about agents that act for customers." }
   ],
+  // The rates table at the top of the homepage. After each decision, update prev, now, next, until and asOf.
+  rates: {
+    asOf: "2026-12-18", max: 5,
+    note: "US figure is the top of the target range; euro area is the deposit rate. Changes are in points. Sources: Federal Reserve, Bank of England, ECB, Bank of Japan.",
+    rows: [
+      { place: "United States", bank: "Federal Reserve", prev: 4.0, now: 4.25, next: "26–27 Jan", until: "2027-01-27" },
+      { place: "Britain", bank: "Bank of England", prev: 4.0, now: 4.0, next: "4 Feb", until: "2027-02-04" },
+      { place: "Euro area", bank: "European Central Bank", prev: 2.5, now: 2.75, next: "4 Feb", until: "2027-02-04" },
+      { place: "Japan", bank: "Bank of Japan", prev: 1.25, now: 1.5, next: "21–22 Jan", until: "2027-01-22" }
+    ]
+  },
   posts: [
     {
       slug: "central-banks-raise-rates",
