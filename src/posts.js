@@ -18,7 +18,7 @@ window.SITE = {
   // The rates table at the top of the homepage. After each decision, update prev, now, next, until and asOf.
   rates: {
     asOf: "2026-12-18", max: 5,
-    note: "US figure is the top of the target range; euro area is the deposit rate. Changes are in points. Sources: Federal Reserve, Bank of England, ECB, Bank of Japan.",
+    note: "US figure is the top of the target range; euro area is the deposit rate. Changes are in percentage points. Sources: Federal Reserve, Bank of England, ECB, Bank of Japan.",
     rows: [
       { place: "United States", bank: "Federal Reserve", prev: 4.0, now: 4.25, next: "26–27 Jan", until: "2027-01-27" },
       { place: "Britain", bank: "Bank of England", prev: 4.0, now: 4.0, next: "4 Feb", until: "2027-02-04" },
