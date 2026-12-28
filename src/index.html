@@ -41,11 +41,9 @@ main .next,main .fut{padding-bottom:84px}
 .tick{display:block;height:58px;margin:12px calc(50% - 50vw) 0;background:var(--hi);opacity:.6;-webkit-mask:var(--line) 0 0/1440px 100%;mask:var(--line) 0 0/1440px 100%}
 .mast .line{margin-top:0}
 @media(max-width:600px){.tick{height:42px;margin-top:8px}}
-/* Festive season: snow and a cap on the F. The script turns it on from 24 December to 3 January. Snow never falls behind the name or the rates table. */
+/* Festive season: snow and a greeting. The script turns it on from 24 December to 3 January. Snow never falls behind the name or the rates table. */
 .fest body>header,.fest .open{position:relative;isolation:isolate}
 .snow{position:absolute;z-index:-1;inset:0;width:100%;height:100%;pointer-events:none}body>header>.snow{inset:0 calc(50% - 50vw);width:100vw}
-.fest .mast{padding-top:calc(clamp(38px,8.6vw,104px)*.7)}
-.fest .f{position:relative}.fest .f::before{content:"";position:absolute;left:-.31em;top:-.45em;width:.95em;aspect-ratio:420/351;background:url(img/cap.webp) center/contain no-repeat;transform:rotate(-11deg);filter:drop-shadow(0 .02em .025em rgb(20 25 40/.42))}
 .fest #tag{color:var(--hi);font-weight:700}
 @media(max-width:600px){.fest .mast .line{flex-wrap:wrap;gap:2px 14px}.fest .mast #tag{display:inline}}
 /* Article opening */
@@ -108,7 +106,7 @@ nav a[aria-current]{border-color:var(--hi);color:var(--hi)}
 <a class="skip ui" href="#main">Skip to content</a>
 <header class="w">
   <div class="mast">
-    <a class="n" href="#home" aria-label="Finance with Hardy"><span class="f">F</span>inance with Hardy</a>
+    <a class="n" href="#home">Finance with Hardy</a>
     <i class="tick" aria-hidden="true"></i>
     <div class="line m"><span id="today"></span><span id="tag">World finance, and what may happen next</span></div>
   </div>
