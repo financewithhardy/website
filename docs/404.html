@@ -42,6 +42,11 @@ main .next,main .fut{padding-bottom:84px}
 .tick{display:block;height:58px;margin:12px calc(50% - 50vw) 0;background:var(--hi);opacity:.6;-webkit-mask:var(--line) 0 0/1440px 100%;mask:var(--line) 0 0/1440px 100%}
 .mast .line{margin-top:0}
 @media(max-width:600px){.tick{height:42px;margin-top:8px}}
+/* Festive season: snow and a greeting. The script turns it on from 24 December to 3 January. Snow never falls behind the name or the rates table. */
+.fest body>header,.fest .open{position:relative;isolation:isolate}
+.snow{position:absolute;z-index:-1;inset:0;width:100%;height:100%;pointer-events:none}body>header>.snow{inset:0 calc(50% - 50vw);width:100vw}
+.fest #tag{color:var(--hi);font-weight:700}
+@media(max-width:600px){.fest .mast .line{flex-wrap:wrap;gap:2px 14px}.fest .mast #tag{display:inline}}
 /* Article opening */
 .hero{background:var(--claret);color:#fff}
 .hero .w{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:center;padding-block:44px 112px}
@@ -104,7 +109,7 @@ nav a[aria-current]{border-color:var(--hi);color:var(--hi)}
   <div class="mast">
     <a class="n" href="/">Finance with Hardy</a>
     <i class="tick" aria-hidden="true"></i>
-    <div class="line m"><span id="today"></span><span>World finance, and what may happen next</span></div>
+    <div class="line m"><span id="today"></span><span id="tag">World finance, and what may happen next</span></div>
   </div>
   <nav aria-label="Sections"><ul id="nav"><li><a href="/">Home</a></li><li><a href="/markets/">Markets</a></li><li><a href="/industry/">Industry</a></li><li><a href="/trade/">Trade</a></li><li><a href="/ai-finance/">AI in finance</a></li><li><a href="/about/">About</a></li><li><a href="/search/">Search</a></li></ul></nav>
 </header>
@@ -224,6 +229,25 @@ footer ul{display:flex;flex-wrap:wrap;gap:0 22px;list-style:none;margin:0;paddin
 
 <script>
 document.getElementById('today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+{const R=document.documentElement,T=new Date(),M=T.getMonth(),D=T.getDate();
+if(R&&(M===11&&D>23||M===0&&D<4)){
+  R.classList.add('fest');document.getElementById('tag').textContent=M?'Welcoming '+(T.getFullYear()+1):'Happy New Year '+T.getFullYear();
+  const calm=matchMedia('(prefers-reduced-motion:reduce)'),dark=()=>getComputedStyle(document.body).backgroundColor!=='rgb(255, 255, 255)',still=document.getElementById('still'),all=[],rnd=(a,b)=>a+Math.random()*(b-a);
+  const flake=(x,f,c)=>{x.fillStyle=x.strokeStyle=c;if(!f.k){const g=x.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r);g.addColorStop(0,c);g.addColorStop(.45,c);g.addColorStop(1,'transparent');x.fillStyle=g;x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill();return}
+    x.lineWidth=Math.max(.7,f.r*.13);x.lineCap='round';x.beginPath();for(let i=0;i<6;i++){const a=f.a+i*Math.PI/3,u=Math.cos(a),v=Math.sin(a),l=f.r;x.moveTo(f.x,f.y);x.lineTo(f.x+u*l,f.y+v*l);for(const q of[.5,.75])for(const z of[-1,1]){const b=a+z*.95,h=l*(1-q)*.8;x.moveTo(f.x+u*l*q,f.y+v*l*q);x.lineTo(f.x+u*l*q+Math.cos(b)*h,f.y+v*l*q+Math.sin(b)*h)}}x.stroke()};
+  const draw=(s,dt)=>{const{x,w,h,fs,top}=s;x.clearRect(0,0,w,h);const c=top&&!dark()?'#8aa5c4':'#fff';
+    for(const f of fs){f.y+=f.v*dt;f.p+=dt*f.s;f.x+=Math.cos(f.p)*f.v*.35*dt;f.a+=f.t*dt;if(f.y>h+12){f.y=-12;f.x=rnd(0,w)}
+      let o=f.o;if(s.box){const b=s.box,d=Math.max(b.l-f.x,f.x-b.r,b.t-f.y,f.y-b.b);o*=Math.min(1,Math.max(0,(d-f.r)/14))}
+      if(o>0){x.globalAlpha=o;flake(x,f,c)}}};
+  const size=s=>{const q=Math.min(2,devicePixelRatio||1),b=s.c.getBoundingClientRect();if(!b.width)return;s.w=b.width;s.h=b.height;s.c.width=b.width*q;s.c.height=b.height*q;s.x.setTransform(q,0,0,q,0,0);
+    if(s.top){const n=s.el.querySelector('.n').getBoundingClientRect(),g=document.createRange();g.selectNodeContents(s.el.querySelector('.n'));const t=g.getBoundingClientRect(),e=n.height*.3;s.box={l:t.left-b.left-e,r:t.right-b.left+6,t:-99,b:n.bottom-b.top+4}}
+    const tb=s.el.querySelector('.rates');if(tb){const n=tb.getBoundingClientRect();s.box={l:n.left-b.left,r:n.right-b.left,t:n.top-b.top,b:n.bottom-b.top+44}}
+    const n=Math.min(150,Math.round(s.w*s.h/(s.top?3600:6500)));s.fs=Array.from({length:n},()=>{const z=Math.random(),k=z>.62;return{x:rnd(0,s.w),y:rnd(0,s.h),r:k?rnd(3.5,s.top?8:6.5):rnd(1.2,3.6),k,v:14+z*26,o:s.top?rnd(.45,.95):rnd(.18,.45),p:rnd(0,7),s:rnd(.4,1.1),a:rnd(0,7),t:rnd(-.5,.5)}});draw(s,0)};
+  const see=new IntersectionObserver(l=>l.forEach(i=>{const s=all.find(a=>a.c===i.target);if(s)s.on=i.isIntersecting})),fit=new ResizeObserver(l=>l.forEach(i=>{const s=all.find(a=>a.c===i.target);if(s&&(Math.abs(s.w-i.contentRect.width)>1||Math.abs(s.h-i.contentRect.height)>1))size(s)}));
+  const add=()=>document.querySelectorAll('body>header,.open,.next,.hero,.fut').forEach(el=>{if(el.querySelector(':scope>.snow'))return;const c=document.createElement('canvas');c.className='snow';c.setAttribute('aria-hidden','true');el.prepend(c);const s={el,c,x:c.getContext('2d'),w:0,h:0,fs:[],top:el.matches('header')&&!el.matches('.hero')};all.push(s);size(s);see.observe(c);fit.observe(c)});
+  setTimeout(add);addEventListener('hashchange',()=>setTimeout(add));document.fonts&&document.fonts.ready.then(()=>all.forEach(size));
+  let last=0;const tick=t=>{requestAnimationFrame(tick);if(t-last<30)return;const dt=Math.min(.06,(t-last)/1000);last=t;if(calm.matches||still&&still.checked)return;for(const s of all)if(s.on&&s.w)draw(s,dt)};requestAnimationFrame(tick);
+}}
 </script>
 </body>
 </html>
