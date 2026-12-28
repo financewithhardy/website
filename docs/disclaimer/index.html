@@ -52,6 +52,16 @@ main .next,main .fut{padding-bottom:84px}
 .tick{display:block;height:58px;margin:12px calc(50% - 50vw) 0;background:var(--hi);opacity:.6;-webkit-mask:var(--line) 0 0/1440px 100%;mask:var(--line) 0 0/1440px 100%}
 .mast .line{margin-top:0}
 @media(max-width:600px){.tick{height:42px;margin-top:8px}}
+/* New Year: fireworks over the line, never behind the name. The script turns it on from 31 December to 3 January. */
+.ny{display:none}.fest .strip{position:relative;padding-top:44px}
+.fest .ny{display:block;position:absolute;inset:8px calc(50% - 50vw) 0;overflow:hidden;pointer-events:none}
+.ny svg{position:absolute;aspect-ratio:1;margin-left:-28px;fill:none;stroke-width:4;stroke-linecap:round}
+.ny .a{stroke:light-dark(#c49a52,#e0b766)}.ny .b{stroke:var(--hi)}.ny .c{stroke:light-dark(#e0a800,#ffd54a)}
+.fest #tag{color:var(--hi);font-weight:700}
+@media(max-width:600px){.fest .strip{padding-top:34px}.ny svg{margin-top:-22px}.ny svg:nth-of-type(odd){display:none}.fest .mast .line{flex-wrap:wrap;gap:2px 14px}.fest .mast #tag{display:inline}}
+@keyframes burst{0%{transform:scale(.1);opacity:0}12%{opacity:1}55%{transform:scale(1);opacity:1}85%,100%{transform:scale(1.08);opacity:0}}
+@media (prefers-reduced-motion:no-preference){.fest .ny svg{animation:burst 4.4s cubic-bezier(.2,.7,.3,1) infinite}}
+:root:has(#still:checked) .ny svg{animation:none}
 /* Article opening */
 .hero{background:var(--claret);color:#fff}
 .hero .w{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:center;padding-block:44px 112px}
@@ -113,8 +123,8 @@ nav a[aria-current]{border-color:var(--hi);color:var(--hi)}
 <header class="w">
   <div class="mast">
     <a class="n" href="../">Finance with Hardy</a>
-    <i class="tick" aria-hidden="true"></i>
-    <div class="line m"><span id="today"></span><span>World finance, and what may happen next</span></div>
+    <div class="strip" aria-hidden="true"><div class="ny"><svg width="0" height="0"><defs><g id="burst"><path d="M61.0 50.0L96.0 50.0"/><path d="M63.9 55.7L83.3 63.8"/><path d="M57.8 57.8L82.5 82.5"/><path d="M55.7 63.9L63.8 83.3"/><path d="M50.0 61.0L50.0 96.0"/><path d="M44.3 63.9L36.2 83.3"/><path d="M42.2 57.8L17.5 82.5"/><path d="M36.1 55.7L16.7 63.8"/><path d="M39.0 50.0L4.0 50.0"/><path d="M36.1 44.3L16.7 36.2"/><path d="M42.2 42.2L17.5 17.5"/><path d="M44.3 36.1L36.2 16.7"/><path d="M50.0 39.0L50.0 4.0"/><path d="M55.7 36.1L63.8 16.7"/><path d="M57.8 42.2L82.5 17.5"/><path d="M63.9 44.3L83.3 36.2"/></g></defs></svg><svg class="a" viewBox="0 0 100 100" style="left:5%;top:44px;width:58px;animation-delay:-0s"><use href='#burst'/></svg><svg class="b" viewBox="0 0 100 100" style="left:17%;top:14px;width:42px;animation-delay:-2.1s"><use href='#burst'/></svg><svg class="c" viewBox="0 0 100 100" style="left:30%;top:36px;width:64px;animation-delay:-1.1s"><use href='#burst'/></svg><svg class="a" viewBox="0 0 100 100" style="left:43%;top:10px;width:40px;animation-delay:-3.2s"><use href='#burst'/></svg><svg class="b" viewBox="0 0 100 100" style="left:55%;top:38px;width:60px;animation-delay:-0.5s"><use href='#burst'/></svg><svg class="c" viewBox="0 0 100 100" style="left:67%;top:12px;width:46px;animation-delay:-2.7s"><use href='#burst'/></svg><svg class="a" viewBox="0 0 100 100" style="left:82%;top:40px;width:62px;animation-delay:-1.6s"><use href='#burst'/></svg><svg class="b" viewBox="0 0 100 100" style="left:94%;top:18px;width:44px;animation-delay:-3.7s"><use href='#burst'/></svg></div><i class="tick"></i></div>
+    <div class="line m"><span id="today"></span><span id="tag">World finance, and what may happen next</span></div>
   </div>
   <nav aria-label="Sections"><ul id="nav"><li><a href="../">Home</a></li><li><a href="../markets/">Markets</a></li><li><a href="../industry/">Industry</a></li><li><a href="../trade/">Trade</a></li><li><a href="../ai-finance/">AI in finance</a></li><li><a href="../about/">About</a></li><li><a href="../search/">Search</a></li></ul></nav>
 </header>
@@ -246,6 +256,7 @@ footer ul{display:flex;flex-wrap:wrap;gap:0 22px;list-style:none;margin:0;paddin
 
 <script>
 document.getElementById('today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+{const r=document.documentElement,t=new Date(),m=t.getMonth(),d=t.getDate(),g=document.getElementById('tag');if(r&&(m===11&&d===31||m===0&&d<4)){r.classList.add('fest');g.textContent=m?'Welcoming '+(t.getFullYear()+1):'Happy New Year '+t.getFullYear()}}
 </script>
 </body>
 </html>
