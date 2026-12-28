@@ -32,6 +32,8 @@ const ecb = async key => {
   return out;
 };
 
+// US borrowing costs by length of loan, for the Markets page: the newest day and the first one published a year earlier.
+const LENGTHS = ['BC_3MONTH', 'BC_1YEAR', 'BC_2YEAR', 'BC_5YEAR', 'BC_10YEAR', 'BC_30YEAR'], lengths = {};
 const treasury = async () => {
   const out = { us2: {}, us10: {}, us30: {} }, tag = { us2: 'BC_2YEAR', us10: 'BC_10YEAR', us30: 'BC_30YEAR' };
   const years = [];
@@ -41,6 +43,8 @@ const treasury = async () => {
     for (const [, p] of x.matchAll(/<m:properties>([\s\S]*?)<\/m:properties>/g)) {
       const d = p.match(/<d:NEW_DATE[^>]*>(\d{4}-\d\d-\d\d)/)?.[1];
       if (!d || d < from) continue;
+      const all = LENGTHS.map(t => +(p.match(new RegExp(`<d:${t}\\b[^>]*>([\\d.]+)<`))?.[1] ?? NaN));
+      if (all.every(isFinite)) lengths[d] = all;
       for (const id in tag) { const v = p.match(new RegExp(`<d:${tag[id]}\\b[^>]*>([\\d.]+)<`)); if (v) out[id][d] = +v[1]; }
     }
   }
@@ -71,6 +75,14 @@ for (const id in series) {
   days[id] = { d, v };
 }
 
+const cd = Object.keys(lengths).sort(), latest = cd.at(-1), back = new Date(latest || 0);
+back.setUTCFullYear(back.getUTCFullYear() - 1);
+const early = cd.find(d => d >= back.toISOString().slice(0, 10));
+if (!latest || !early || new Date(early) - back > 10 * 864e5) throw Error('US yields: no full set for today and a year ago');
+if (latest !== days.us10.d.at(-1)) throw Error('US yields: the newest day is incomplete');
+const usCurve = { dates: [early, latest], ago: lengths[early], now: lengths[latest] };
+if ([...usCurve.ago, ...usCurve.now].some(v => v <= 0 || v > 20)) throw Error('US yields: a figure looks wrong');
+
 // One row per day; a gap means that source published nothing that day.
 const dates = [...new Set(Object.values(days).flatMap(s => s.d))].sort();
 const data = Object.fromEntries(Object.keys(series).map(id => [id, dates.map(d => series[id][d] === undefined ? null : +series[id][d].toFixed(4))]));
@@ -78,11 +90,12 @@ let old = {};
 if (fs.existsSync(FILE)) { const w = {}; vm.runInNewContext(fs.readFileSync(FILE, 'utf8'), { window: w }); old = w.MARKETS || {}; }
 if (old.dates && old.dates.at(-1) > dates.at(-1)) throw Error('Downloaded figures are older than the ones on the site');
 const last = o => JSON.stringify(Object.values(o || {}).map(v => v.slice(-15)));
-if (old.dates?.at(-1) === dates.at(-1) && last(old.series) === last(data)) { console.log('No new figures'); process.exit(0); }
+if (old.curve && old.dates?.at(-1) === dates.at(-1) && last(old.series) === last(data)) { console.log('No new figures'); process.exit(0); }
 fs.writeFileSync(FILE, `// Written by tools/fetch_markets.mjs. Do not edit by hand.
 // Sources: European Central Bank (currencies, euro area yield) and US Treasury (US yields).
 window.MARKETS = {
   checked: ${JSON.stringify(now.toISOString().slice(0, 16) + 'Z')},
+  curve: ${JSON.stringify(usCurve)},
   dates: ${JSON.stringify(dates)},
   series: {
 ${Object.entries(data).map(([k, v]) => `    ${k}: ${JSON.stringify(v)}`).join(',\n')}

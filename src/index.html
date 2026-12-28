@@ -278,6 +278,39 @@ figure{margin:0}figcaption b{display:block;font-size:16px;line-height:1.3}figcap
     <div id="items"></div>
   </div>
 <!--/view:list-->
+<!--view:markets-->
+<style>
+/* Markets page: one finding across five economies, then India, bonds, currencies and commodities */
+.mk{--up:light-dark(#1f6a61,#6fc7b9);--dn:light-dark(#a23c3c,#f19a96);--mono:"IBM Plex Mono",Menlo,monospace;padding-block:34px 60px}
+.mk h1{font-size:clamp(40px,5.4vw,64px);font-weight:900}.mk .in{font-size:19px;margin:8px 0 26px}
+.mk .s{font:13px/1.45 var(--ui);color:var(--mute);margin-top:12px}
+.mk svg{display:block;width:100%;height:210px;margin-top:14px}.mk svg text{font:13px var(--ui);fill:var(--mute)}.mk .gl{stroke:var(--hair)}
+.mk polyline{fill:none;stroke:var(--hi);stroke-width:2.5;stroke-linejoin:round}.mk .l0{stroke:var(--ink);stroke-width:2;stroke-dasharray:5 4}.mk circle{fill:var(--hi)}.mk svg .lb{font-weight:700;fill:var(--hi)}.mk svg .lb0{font-weight:700;fill:var(--ink)}
+.mk .ld{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:36px;border-top:3px double var(--rule);padding-top:26px}
+.mk .ld h2{font-size:clamp(30px,3.7vw,46px);font-weight:900;letter-spacing:-.012em}.mk .ld>div>.d{font-size:18px;line-height:1.5;margin-top:12px;max-width:40em}
+.mk aside{border-left:1px solid var(--hair);padding-left:36px}.mk aside h3{font-size:30px;font-weight:700;margin-top:6px}.mk aside .d{line-height:1.5;margin-top:10px}.mk aside .m{margin-top:10px}
+.mk .nd{border-top:1px solid var(--hair);margin-top:18px;padding-top:12px}.mk .nd h3{font-size:22px}
+.mk .nx{list-style:none;margin:0;padding:0;font:15px/1.3 var(--ui)}.nx li{display:flex;gap:14px;padding:8px 0;border-top:1px solid var(--hair)}.nx b{flex:0 0 88px}.mk aside .nh{font:700 16px/1.3 var(--ui);word-spacing:0;margin:28px 0 10px}
+/* Policy rate and inflation, one row per economy */
+.gap{margin-top:20px;font-family:var(--ui)}.gap .ky{display:flex;gap:22px;font-size:14px;font-weight:600;margin-bottom:6px}
+.gap .ky span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:7px;vertical-align:-2px;background:var(--hi)}.gap .ky .kr::before{background:none;border:3px solid var(--ink)}
+.gap .gr{display:grid;grid-template-columns:118px minmax(0,1fr) 62px 62px;gap:12px;align-items:center;min-height:50px;border-top:1px solid var(--hair)}.gap .gr b{font-size:15px}.gap .gr>span{font:600 15px var(--mono);text-align:right}.gap .ni{color:var(--hi)}
+.gap .tk{position:relative;height:18px}.gap i{position:absolute;top:50%}.gap .ba{height:6px;margin-top:-3px;background:var(--hair)}.gap .o{background:var(--hi);opacity:.35}.gap .pt{width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--hi)}.gap .pr{background:none;border:3px solid var(--ink)}
+.gap .ax{min-height:28px}.gap u{position:absolute;font-size:13px;color:var(--mute);text-decoration:none;transform:translateX(-50%)}.gap u:first-child{transform:none}
+.mk .dk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:40px;border-top:1px solid var(--rule)}
+.dk article{padding:24px 36px 30px 0;display:flex;flex-direction:column}.dk article:nth-child(even){padding:24px 0 30px 36px;border-left:1px solid var(--hair)}.dk article:nth-child(n+3){border-top:1px solid var(--rule)}
+.dk h3{font-size:28px;font-weight:700;margin:5px 0 8px}.mk .dk .s{margin-top:auto;padding-top:14px}
+.dk table{width:100%;border-collapse:collapse;margin-top:12px;font-family:var(--ui)}.dk :is(th,td){border-top:1px solid var(--hair);padding:11px 0;text-align:right;font-size:16px}.dk th{text-align:left;font-weight:500}.dk td{font:600 17px/1.3 var(--mono)}
+.dk td i{font-style:normal;font-size:10px;margin-right:5px;vertical-align:2px}.dk .up{color:var(--up)}.dk .dn{color:var(--dn)}
+.mk .hb{display:grid;gap:10px;margin-top:16px;font:15px/1.3 var(--ui)}.hb>div{display:grid;grid-template-columns:104px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.hb .tr{height:20px;position:relative}.hb i{position:absolute;inset-block:0;background:var(--bar)}.hb>div:first-child i{background:var(--hi)}.hb b{font:600 15px var(--mono);text-align:right}
+.mk .ls{margin-top:44px;border-top:3px double var(--rule);padding-top:22px}.ls h2{font-size:30px;font-weight:900;margin-bottom:16px}.ls>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px 32px}.ls h3{font-size:22px;font-weight:700}.ls .m{margin-top:8px}
+@media(max-width:900px){.mk .ld{grid-template-columns:minmax(0,1fr)}.mk aside{border:0;border-top:1px solid var(--rule);padding:22px 0 0}}
+@media(max-width:700px){.mk .dk{grid-template-columns:minmax(0,1fr)}.dk article,.dk article:nth-child(even){padding:22px 0 26px;border-left:0}.dk article+article{border-top:1px solid var(--rule)}
+.gap .gr{grid-template-columns:minmax(0,1fr) 58px 58px;gap:4px 8px;padding:8px 0}.gap .tk{grid-row:2;grid-column:1/-1}.gap .ax{padding:0;display:block}.gap .ax>:not(.tk){display:none}}
+</style>
+  <div id="v-markets" class="w mk" hidden></div>
+<!--/view:markets-->
 <!--view:art-->
   <article id="v-art" hidden></article>
 <!--/view:art-->
@@ -374,7 +407,7 @@ $('lead').innerHTML=`<p class="who">Financial intelligence on markets, industry,
 const B=S.rates,ch=r=>{const d=r.now-r.prev;return d?(d>0?'+':'\u2212')+Math.abs(d).toFixed(2)+' <span>points</span>':'<span>No change</span>'};
 $('rates').innerHTML=`<table class="rates"><caption>Central bank rates</caption><thead><tr><th scope="col">Central bank</th><th scope="col" class="mv">On a 0\u2013${B.max}% scale</th><th scope="col">Rate now</th><th scope="col" class="ch">Change</th><th scope="col">Next decision</th></tr></thead><tbody>${B.rows.map(r=>`<tr><th scope="row">${e(r.place)}<small>${e(r.bank)}</small></th><td class="mv"><span class="dot" aria-hidden="true">${r.now!==r.prev?`<i class="was" style="left:${r.prev/B.max*100}%"></i>`:''}<i${r.now!==r.prev?' class="rise"':''} style="left:${r.now/B.max*100}%"></i></span></td><td class="now">${r.now.toFixed(2)}<span class="pc">%</span><small${r.now!==r.prev?' class="up"':''}>${ch(r)}</small></td><td class="ch${r.now!==r.prev?' up':''}">${ch(r)}</td><td data-until="${e(r.until)}">${e(r.next)}</td></tr>`).join('')}</tbody></table><p class="rn">As of ${day(B.asOf)}. ${e(B.note)}</p>`;
 $('then').innerHTML=L.scenarios.map(s=>`<div><p class="m">${e(s.k)}</p><h3>${e(s.t)}</h3><p>${e(s.p)}</p></div>`).join('');
-document.querySelectorAll('[data-until]').forEach(x=>{if(Date.now()>new Date(x.dataset.until+'T23:59'))x.textContent='Date to come'});
+const past=()=>document.querySelectorAll('[data-until]').forEach(x=>{if(Date.now()>new Date(x.dataset.until+'T23:59'))x.textContent='Date to come'});past();
 /*pulse*/{
 // Market pulse. Figures come from markets.js, which tools/fetch_markets.mjs writes. With no figures, the section stays out of the page.
 const K=window.MARKETS,box=document.getElementById('pulse');
@@ -442,15 +475,54 @@ const article=p=>{
   <section class="fut"><div class="w"><h2>What could happen next</h2><div class="fg">${p.scenarios.map(s=>`<div><p class="m">${e(s.k)}</p><h3>${e(s.t)}</h3><p>${e(s.p)}</p></div>`).join('')}</div></div></section>
   <section class="w src"><h2>Sources</h2><ol>${p.sources.map(s=>`<li><a href="${e(s.u)}" target="_blank" rel="noopener">${e(s.t)}</a></li>`).join('')}</ol><p class="m">General information, not investment advice. <a href="#disclaimer">Read the disclaimer</a></p></section>`};
 
+/*marketspage*/
+const marketsPage=()=>{
+  const K=window.MARKETS,Q=S.markets,[L,...O]=P.filter(p=>p.section==='markets'),f=(n,d=2)=>n.toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const link=s=>`<a href="${e(s.u)}" target="_blank" rel="noopener">${e(s.t)}</a>`,data=o=>e(JSON.stringify(o)),and=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a.at(-1):a[0],num=['none','one','two','three','four','five','six','seven','eight'];
+  const W=[{p:'India',r:Q.india.rate,i:Q.india.inflation.at(-1)},...B.rows.filter(r=>r.place in Q.inflation).map(r=>({p:r.place,r:r.now,i:Q.inflation[r.place]}))],n=W.filter(w=>w.i>w.r).length,mx=Math.ceil(Math.max(...W.flatMap(w=>[w.r,w.i]))+.5);
+  const lead=n===W.length?`In all ${num[n]} economies, prices are rising faster than the interest rate`:n?`In ${num[n]} of ${num[W.length]} economies, prices are rising faster than the interest rate`:`Interest rates are above inflation in all ${num[W.length]} economies`;
+  const why=n?'When inflation is above the central bank’s rate, money in the bank tends to lose buying power. That can push central banks to raise rates again.':'When the central bank’s rate is above inflation, borrowing is costly after allowing for rising prices. That tends to slow price rises.';
+  const gap=`<div class="gap"><div class="ky"><span class="kr">Policy rate</span><span>Inflation</span></div>${W.map(w=>{const a=Math.min(w.r,w.i)/mx*100,b=Math.max(w.r,w.i)/mx*100;return `<div class="gr"><b>${e(w.p)}</b><div class="tk" aria-hidden="true"><i class="ba${w.i>w.r?' o':''}" style="left:${a}%;width:${b-a}%"></i><i class="pt pr" style="left:${w.r/mx*100}%"></i><i class="pt" style="left:${w.i/mx*100}%"></i></div><span><span class="vh">Policy rate </span>${f(w.r)}%</span><span class="ni"><span class="vh">Inflation </span>${w.i}%</span></div>`}).join('')}<div class="gr ax" aria-hidden="true"><b></b><div class="tk">${[0,2,4,6,8,10].filter(x=>x<mx).map(x=>`<u style="left:${x/mx*100}%">${x}%</u>`).join('')}</div></div></div>`;
+  const card=(k,h,b,s)=>`<article><p class="k">${k}</p><h3>${e(h)}</h3>${b}<p class="s">${s}</p></article>`,D=[];
+  const I=Q.india,top=Math.ceil(Math.max(I.rate,...I.inflation)+.5);
+  D.push(card('India',I.title,`<p>${e(I.text)}</p><svg role="img" aria-label="Line chart: inflation in India went from ${I.inflation[0]}% in ${e(I.months[0])} to ${I.inflation.at(-1)}% in ${e(I.months.at(-1))} ${e(I.year)}. The policy rate is now ${I.rate}%." data-chart="${data({a:I.inflation.map(()=>I.rate),b:I.inflation,al:'Bank’s rate now, '+I.rate+'%',bl:'Inflation',x:I.months,few:1,lo:Math.floor(Math.min(I.rate,...I.inflation)),hi:top,st:2})}"></svg>`,`Yearly rise in consumer prices, ${e(I.year)}. ${e(I.note)} Sources: ${link(Q.sources.world[0])}, ${link(Q.sources.world[1])}.`));
+  const C=K&&K.curve;
+  if(C){const d=C.now.map((v,i)=>v-C.ago[i]),j=d.reduce((a,x,i)=>Math.abs(x)>Math.abs(d[a])?i:a,0),long=['Three-month','One-year','Two-year','Five-year','Ten-year','Thirty-year'];
+    D.push(card('Bonds',d.every(x=>x>0)?'America pays more to borrow than it did a year ago':d.every(x=>x<0)?'America pays less to borrow than it did a year ago':'US borrowing costs have moved in different directions',`<p>${long[j]} money moved most, from ${f(C.ago[j])}% to ${f(C.now[j])}%.</p><svg role="img" aria-label="Line chart of US government borrowing costs by length of loan, now and a year ago. ${long.map((t,i)=>`${t}: ${f(C.now[i])}% now, ${f(C.ago[i])}% then`).join('. ')}." data-chart="${data({a:C.ago,b:C.now,al:'A year ago',bl:'Now',x:['3 mths','1 yr','2 yrs','5 yrs','10 yrs','30 yrs'],lo:Math.floor(Math.min(...C.now,...C.ago)),hi:Math.max(...C.now,...C.ago)+.2,st:1})}"></svg>`,`<a href="https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics" target="_blank" rel="noopener">US Treasury</a> par yields on ${day(C.dates[1])} and ${day(C.dates[0])}.`))}
+  if(K&&K.dates){const V=K.series,ix=K.dates.map((x,i)=>i).filter(i=>['usdinr','eurusd','gbpusd','usdjpy'].every(k=>V[k][i]!==null)),z=ix.at(-1),y=new Date(K.dates[z]+'T12:00Z');y.setUTCFullYear(y.getUTCFullYear()-1);const a=ix.find(i=>K.dates[i]>=y.toISOString().slice(0,10));
+    const R=[['US dollar','dollar',i=>1],['Pound','pound',i=>V.gbpusd[i]],['Euro','euro',i=>V.eurusd[i]],['100 yen','yen',i=>100/V.usdjpy[i]]].map(([t,s,g])=>{const v=g(z)*V.usdinr[z],c=(v/(g(a)*V.usdinr[a])-1)*100;return{t,s,v,c,o:Math.abs(c).toFixed(1)}}),up=R.filter(r=>+r.o&&r.c>0).map(r=>r.s),dn=R.filter(r=>+r.o&&r.c<0).map(r=>r.s);
+    const h=up.length&&dn.length?`The rupee fell against the ${and(up)} but rose against the ${and(dn)}`:up.length?`The rupee fell against the ${and(up)}`:dn.length?`The rupee rose against the ${and(dn)}`:'The rupee is close to where it was a year ago';
+    D.push(card('Currencies',h,`<p>What each currency costs in rupees, and the change in a year.</p><table><tbody>${R.map(r=>`<tr><th scope="row">${r.t}</th><td>\u20b9${f(r.v)}</td><td${+r.o?` class="${r.c>0?'up':'dn'}"`:''}>${+r.o?`<i aria-hidden="true">${r.c>0?'\u25b2':'\u25bc'}</i><span class="vh">${r.c>0?'up':'down'} </span>`:''}${r.o}%</td></tr>`).join('')}</tbody></table>`,`${day(K.dates[a])} to ${day(K.dates[z])}. We work these out from <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">European Central Bank</a> reference rates. Colours show direction, not good or bad news.`))}
+  const M=Q.commodities,G=M.rows.map(r=>({l:r.l,g:(r.now/r.then-1)*100})),g0=Math.min(0,...G.map(g=>g.g)),gm=(Math.max(0,...G.map(g=>g.g))-g0)*1.04||1;
+  D.push(card('Commodities',M.title,`<p>Price change in a year, in dollars.</p><div class="hb">${G.map(g=>`<div><span>${e(g.l)}</span><div class="tr"><i style="left:${(Math.min(0,g.g)-g0)/gm*100}%;width:${Math.abs(g.g)/gm*100}%"></i></div><b>${g.g<0?'\u2212':'+'}${Math.abs(g.g).toFixed(0)}%</b></div>`).join('')}</div>`,`Average for ${e(M.now)} compared with ${e(M.then)}. Source: ${link(Q.sources.commodities)}, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. We work out the changes.`));
+  const H=p=>`<h3 class="t"><a href="#${p.slug}">${e(p.title)}</a></h3>`;
+  return `<h1 tabindex="-1">${e(S.sections.markets.name)}</h1><p class="in">${e(S.sections.markets.about)}</p>
+<section class="ld"><div><h2>${lead}</h2><p class="d">${why}</p>${gap}<p class="s">Inflation is the yearly rise in prices to ${e(Q.month)}. Policy rates are as of ${day(B.asOf)}. ${e(Q.note)} Sources: ${Q.sources.world.map(link).join(', ')}.</p></div>
+<aside>${L?`<p class="k">Lead article</p>${H(L)}<p class="d">${e(L.dek)}</p><p class="m">${meta(L)}</p>`:''}${O[0]?`<div class="nd">${H(O[0])}<p class="m">${meta(O[0])}</p></div>`:''}<h2 class="nh">Next inflation figures</h2><ul class="nx">${Q.next.map(x=>`<li><b data-until="${e(x.until)}">${e(x.when)}</b>${e(x.what)}</li>`).join('')}</ul></aside></section>
+<section class="dk" aria-label="Markets by topic">${D.join('')}</section>${O.length>1?`<section class="ls"><h2>More on markets</h2><div>${O.slice(1).map(p=>`<article>${H(p)}<p class="m">${meta(p)}</p></article>`).join('')}</div></section>`:''}`};
+/*/marketspage*/
+/*charts*/{
+// Draws every svg[data-chart] at its own width: a dashed line (a) and a solid line (b) over the labels in x.
+const draw=s=>{const o=JSON.parse(s.dataset.chart),w=s.clientWidth,h=s.clientHeight;if(!w)return;const n=o.x.length,X=i=>2+i/(n-1)*(w-52),Y=v=>14+(o.hi-v)/(o.hi-o.lo)*(h-46),P=a=>a.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' '),t=(x,y,a,c,s)=>`<text x="${x}" y="${y}" text-anchor="${a}"${c?` class="${c}"`:''}>${s}</text>`;
+  let g='';for(let v=Math.ceil(o.lo/o.st)*o.st;v<=o.hi;v+=o.st)g+=`<line class="gl" x1="0" x2="${w-44}" y1="${Y(v)}" y2="${Y(v)}"/>`+t(w-37,Y(v)+4,'start','',v+'%');
+  const show=o.few?[0,Math.floor((n-1)/2),n-1]:o.x.map((x,i)=>i);show.forEach(i=>g+=t(X(i),h-6,i?i===n-1?'end':'middle':'start','',w<430?o.x[i].replace(/ mths| yrs?/,m=>m[1]):o.x[i]));
+  const flat=o.a.every(v=>v===o.a[0]),k=Math.floor(n/2),up=o.b[k]>=o.a[k];
+  g+=`<polyline class="l0" points="${P(o.a)}"/><polyline points="${P(o.b)}"/><circle cx="${X(n-1)}" cy="${Y(o.b[n-1])}" r="5"/>`;
+  g+=flat?t(2,Y(o.a[0])-8,'start','lb0',o.al)+t(X(k),Y(o.b[k])-14,'end','lb',o.bl):t(X(k),Y(o.a[k])+(up?24:-14),'middle','lb0',o.al)+t(X(k),Y(o.b[k])+(up?-12:24),'middle','lb',o.bl);
+  s.innerHTML=g};
+if(document.documentElement){const ro=new ResizeObserver(l=>l.forEach(x=>draw(x.target)));window.drawCharts=()=>{ro.disconnect();document.querySelectorAll('svg[data-chart]').forEach(s=>ro.observe(s))};window.drawCharts()}
+}/*/charts*/
+
 let first=true;
 const route=()=>{
   const h=location.hash.slice(1);if(h==='main')return;
   const p=P.find(x=>x.slug===h),s=S.sections[h];
-  const v=p?'art':s||h==='search'?'list':h==='about'||h==='disclaimer'?h:'home';
-  for(const x of['home','list','art','about','disclaimer'])$('v-'+x).hidden=x!==v;
+  const v=p?'art':h==='markets'?h:s||h==='search'?'list':h==='about'||h==='disclaimer'?h:'home';
+  for(const x of['home','markets','list','art','about','disclaimer'])$('v-'+x).hidden=x!==v;
   if(p)article(p);
+  if(v==='markets'){$('v-markets').innerHTML=marketsPage();past();window.drawCharts&&window.drawCharts()}
   if(v==='list'){$('sbox').hidden=!!s;$('cnt').hidden=!!s;$('lh').textContent=s?s.name:'Search';$('ld').textContent=s?s.about:'Look through every article on the site.';if(s)$('items').innerHTML=items(P.filter(x=>x.section===h));else find()}
-  const cur=p?p.section:v==='list'||v==='about'?h:v==='home'?'home':'';
+  const cur=p?p.section:v==='list'||v==='markets'||v==='about'?h:v==='home'?'home':'';
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   const T={about:'About',disclaimer:'Disclaimer',search:'Search'}[h];
   document.title=(p?p.title+' | ':s?s.name+' | ':T?T+' | ':'')+'Finance with Hardy';

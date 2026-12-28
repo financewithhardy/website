@@ -60,7 +60,7 @@ const put = (f, t) => {
 const page = (hash, root, notFound) => {
   const { els, title } = render(hash);
   const p = S.posts.find(x => x.slug === hash), s = S.sections[hash];
-  const view = p ? 'art' : s || hash === 'search' ? 'list' : hash;
+  const view = p ? 'art' : hash === 'markets' ? hash : s || hash === 'search' ? 'list' : hash;
   let h = tpl.replace(/<!--view:(\w+)-->([\s\S]*?)<!--\/view:\1-->/g, (m, v, b) => v === view ? b.replace(/(id="v-\w+"[^>]*?) hidden>/, '$1>') : '');
   for (const [id, e] of Object.entries(els)) {
     const t = e.innerHTML || esc(e.textContent);
@@ -108,8 +108,9 @@ const page = (hash, root, notFound) => {
 
   let js = "document.getElementById('today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});";
   js += '\n' + app.match(/\/\*fest\*\/([\s\S]*?)\/\*\/fest\*\//)[1];
-  if (hash === 'home') js += "\ndocument.querySelectorAll('[data-until]').forEach(x=>{if(Date.now()>new Date(x.dataset.until+'T23:59'))x.textContent='Date to come'});";
+  if (hash === 'home' || hash === 'markets') js += "\ndocument.querySelectorAll('[data-until]').forEach(x=>{if(Date.now()>new Date(x.dataset.until+'T23:59'))x.textContent='Date to come'});";
   if (hash === 'home' && w.MARKETS) js += '\n' + app.match(/\/\*pulse\*\/([\s\S]*?)\/\*\/pulse\*\//)[1];
+  if (hash === 'markets') js += '\n' + app.match(/\/\*charts\*\/([\s\S]*?)\/\*\/charts\*\//)[1];
   h = h.replace('<script src="markets.js"></script>\n', hash === 'home' && w.MARKETS ? m => m : '');
   if (hash === 'search') {
     const idx = S.posts.map(p => [p.title, p.dek, S.sections[p.section].name, ...p.body.map(b => (b.h || '') + ' ' + (b.p || '')), ...p.scenarios.map(s => s.t + ' ' + s.p)].join(' ').toLowerCase());
