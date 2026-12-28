@@ -26,6 +26,51 @@ window.SITE = {
       { place: "Japan", bank: "Bank of Japan", prev: 1.25, now: 1.5, next: "21–22 Jan", until: "2027-01-22" }
     ]
   },
+  // The Markets page. Policy rates come from `rates` above, apart from India's here. Bonds and currencies come from markets.js.
+  // After each monthly release, update inflation, india, commodities and next. Headlines about countries, bonds and currencies are written from the figures.
+  markets: {
+    month: "November 2026",
+    india: {
+      rate: 6, title: "Inflation has passed the Reserve Bank’s rate", text: "The bank raised its rate by half a point to 6% on 4 December.",
+      year: "2026", months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"],
+      inflation: [2.74, 3.21, 3.4, 3.48, 3.93, 4.38, 4.45, 4.83, 5.54, 6.09, 6.17], note: "November is provisional."
+    },
+    // `place` matches a row in `rates`. India's figure is the last one above.
+    inflation: { "United States": 3.7, "Britain": 3.6, "Euro area": 3.7, "Japan": 2.6 },
+    note: "The US rate is the top of the target range and the euro area rate is the deposit rate. Japan’s inflation figure leaves out fresh food.",
+    commodities: {
+      title: "European gas costs more than twice what it did a year ago", now: "November 2026", then: "November 2025",
+      rows: [
+        { l: "European gas", then: 10.42, now: 28.37 },
+        { l: "Brent oil", then: 63.6, now: 95.3 },
+        { l: "Copper", then: 10812, now: 13109 },
+        { l: "Wheat", then: 245.9, now: 281 },
+        { l: "Gold", then: 4087, now: 3821 }
+      ]
+    },
+    next: [
+      { when: "12 Jan", what: "India", until: "2027-01-12" },
+      { when: "13 Jan", what: "United States", until: "2027-01-13" },
+      { when: "20 Jan", what: "Britain", until: "2027-01-20" },
+      { when: "22 Jan", what: "Japan", until: "2027-01-22" }
+    ],
+    sources: {
+      world: [
+        { t: "India’s statistics ministry", u: "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1797244360891_8394876e-f412-48b4-b0b5-0ebbf643aa45_Press_Release_of_CPI_for_November_2026.pdf" },
+        { t: "Reserve Bank of India", u: "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116" },
+        { t: "US Bureau of Labor Statistics", u: "https://www.bls.gov/news.release/archives/cpi_12102026.htm" },
+        { t: "Federal Reserve", u: "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" },
+        { t: "UK Office for National Statistics", u: "https://www.ons.gov.uk/economy/inflationandpriceindices/" },
+        { t: "Bank of England", u: "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026" },
+        { t: "European Central Bank rate", u: "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html" },
+        { t: "euro area inflation", u: "https://data.ecb.europa.eu/data/datasets/HICP/HICP.M.U2.N.000000.4D0.ANR" },
+        { t: "Bank of Japan", u: "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf" },
+        { t: "The Edge", u: "https://theedgemalaysia.com/node/830252" },
+        { t: "Bastille Post", u: "https://www.bastillepost.com/global/article/6470582-japans-core-cpi-rise-2-6-pct-in-november-extending-inflation-streak-to-63-months" }
+      ],
+      commodities: { t: "World Bank commodity prices", u: "https://www.worldbank.org/en/research/commodity-markets" }
+    }
+  },
   posts: [
     {
       slug: "central-banks-raise-rates",
