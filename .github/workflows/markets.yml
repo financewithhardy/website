@@ -1,0 +1,36 @@
+# Updates the market pulse figures on the homepage from official sources, twice each working day.
+# It changes only the figures. If a source fails or a figure looks wrong, nothing is changed and the run shows as failed.
+name: Update market figures
+on:
+  schedule:
+    - cron: "23 15 * * 1-5" # after the European Central Bank publishes
+    - cron: "37 0 * * 2-6" # after the US Treasury publishes
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: markets
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/fetch_markets.mjs
+      - run: node build.mjs && node tools/check.mjs
+      - name: Save new figures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- src/markets.js; then echo "No new figures"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/markets.js docs
+          git commit -m "Update market figures"
+          git push origin HEAD:main
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

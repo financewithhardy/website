@@ -142,6 +142,28 @@ nav a[aria-current]{border-color:var(--hi);color:var(--hi)}
 .then h3{font-size:23px;font-weight:700;margin:3px 0 6px}.then .g3 p:last-child{font-size:16px;line-height:1.45}
 @media(max-width:860px){.open .top,.then .g3{grid-template-columns:minmax(0,1fr)}.open .top{padding-block:26px 28px}}
 @media(max-width:600px){.rates .mv,.rates .ch{display:none}.rates thead :first-child{width:42%}.rates thead :last-child{width:30%}.rates .now small:not(.up){color:var(--dim)}.rates .now{font-size:22px}.rates .now small{display:block;font:500 13px/1.35 var(--mono)}.rates td{font-size:13px}}
+/* Market pulse: official daily figures, one chart and a list to choose from */
+.pulse{--up:light-dark(#1f6a61,#6fc7b9);--dn:light-dark(#a23c3c,#f19a96);--mono:"IBM Plex Mono",Menlo,monospace;padding-block:40px 36px;border-bottom:1px solid var(--rule)}
+.pulse .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 28px;margin-bottom:22px}
+.pulse h2{font-size:clamp(32px,4vw,46px);font-weight:900}.pulse h3{font-size:26px;font-weight:700}
+.pulse .g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px}
+.pulse .ft{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:12px 20px}
+.pulse .fv{margin-top:4px}.pulse .fv b{font:600 24px/1.2 var(--mono);margin-right:8px}.pulse .fv .pc{font-size:.6em;margin-left:2px}
+.pulse .seg{display:flex;border:1px solid var(--ink)}.pulse .seg button{min-height:44px;padding:0 14px;border:0;background:none;color:inherit;font-size:14px;font-weight:600;cursor:pointer}.pulse .seg button+button{border-left:1px solid var(--ink)}.pulse .seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pulse .cw{position:relative;margin-top:14px;touch-action:pan-y;cursor:crosshair}.pulse svg{display:block;width:100%;height:330px}
+.pulse svg text{font:13px var(--mono);fill:var(--mute)}.pulse .gr{stroke:var(--hair)}.pulse .ln{fill:none;stroke:var(--hi);stroke-width:2;stroke-linejoin:round}.pulse .ar{fill:var(--hi);opacity:.09}.pulse .end{fill:var(--hi);stroke:var(--bg);stroke-width:2}.pulse .cr{stroke:var(--ink)}
+.pulse .tip{position:absolute;top:0;background:var(--ink);color:var(--bg);font:500 13px/1.3 var(--ui);padding:6px 10px;pointer-events:none;white-space:nowrap}
+.pulse .why{border-top:1px solid var(--hair);padding-top:12px;margin-top:10px}
+.pulse table{width:100%;border-collapse:collapse;font-family:var(--ui)}.pulse table+table{margin-top:24px}
+.pulse thead th{font-size:13px;font-weight:500;color:var(--mute);text-align:right;padding:0 0 6px;border-bottom:1px solid var(--rule);width:28%}.pulse thead th:first-child{width:44%;text-align:left;font-size:15px;font-weight:700;color:var(--ink)}
+.pulse tbody tr{border-bottom:1px solid var(--hair);cursor:pointer}.pulse tbody tr:hover{background:var(--soft)}.pulse .on{background:var(--soft);box-shadow:inset 0 -2px var(--hi)}
+.pulse td{text-align:right;font:500 15px/1.3 var(--mono)}.pulse tbody th{text-align:left}.pulse td:last-child,.pulse thead th:last-child{padding-right:8px}
+.pulse td button,.pulse th button{width:100%;min-height:46px;padding:0 0 0 8px;border:0;background:none;color:inherit;text-align:left;font-size:15px;font-weight:500;cursor:pointer}.pulse .on button{font-weight:700}
+.pulse .mvt{font:500 14px/1.3 var(--mono);white-space:nowrap}.pulse .mvt i{font-style:normal;font-size:10px;margin-right:5px;vertical-align:1px}.pulse .mvt.up{color:var(--up)}.pulse .mvt.dn{color:var(--dn)}
+.pulse .note{font:13px/1.5 var(--ui);color:var(--mute);margin-top:22px;max-width:110ch}.pulse .old{border:2px solid var(--mark);font:600 15px/1.4 var(--ui);padding:10px 14px;margin-bottom:20px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:860px){.pulse .g{grid-template-columns:minmax(0,1fr);gap:30px}.pulse svg{height:250px}}
+@media(max-width:600px){.pulse .seg{width:100%}.pulse .seg button{flex:1;padding:0 6px}.pulse thead th{width:25%}.pulse thead th:first-child{width:37%}.pulse thead th:last-child{width:38%}.pulse td .mvt{font-size:13px}}
 figure{margin:0}figcaption b{display:block;font-size:16px;line-height:1.3}figcaption span{display:block;line-height:1.4;margin-top:3px;font-size:13px;color:var(--mute)}
 .tow{background:var(--claret);color:#fff;padding:24px clamp(16px,3vw,34px) 20px;display:flex;flex-direction:column;gap:20px}
 .tow figcaption span{color:#f3d9df}
@@ -186,6 +208,7 @@ figure{margin:0}figcaption b{display:block;font-size:16px;line-height:1.3}figcap
       <div id="rates"></div>
     </div></section>
     <section class="then"><div class="w"><h2>What could happen next</h2><div class="g3" id="then"></div></div></section>
+    <div id="pulse"></div>
     <section class="w three" id="three"></section>
     <section class="next"><div class="w">
       <h2>What happens next</h2>
@@ -286,6 +309,7 @@ footer ul{display:flex;flex-wrap:wrap;gap:0 22px;list-style:none;margin:0;paddin
   <ul><li><a href="#about">About</a></li><li><a href="#disclaimer">Disclaimer</a></li><li><a href="#search">Search</a></li></ul>
 </div></footer>
 
+<script src="markets.js"></script>
 <script src="posts.js"></script>
 <script>
 {
@@ -334,6 +358,48 @@ const B=S.rates,ch=r=>{const d=r.now-r.prev;return d?(d>0?'+':'\u2212')+Math.abs
 $('rates').innerHTML=`<table class="rates"><caption>Central bank rates</caption><thead><tr><th scope="col">Central bank</th><th scope="col" class="mv">On a 0\u2013${B.max}% scale</th><th scope="col">Rate now</th><th scope="col" class="ch">Change</th><th scope="col">Next decision</th></tr></thead><tbody>${B.rows.map(r=>`<tr><th scope="row">${e(r.place)}<small>${e(r.bank)}</small></th><td class="mv"><span class="dot" aria-hidden="true">${r.now!==r.prev?`<i class="was" style="left:${r.prev/B.max*100}%"></i>`:''}<i${r.now!==r.prev?' class="rise"':''} style="left:${r.now/B.max*100}%"></i></span></td><td class="now">${r.now.toFixed(2)}<span class="pc">%</span><small${r.now!==r.prev?' class="up"':''}>${ch(r)}</small></td><td class="ch${r.now!==r.prev?' up':''}">${ch(r)}</td><td data-until="${e(r.until)}">${e(r.next)}</td></tr>`).join('')}</tbody></table><p class="rn">As of ${day(B.asOf)}. ${e(B.note)}</p>`;
 $('then').innerHTML=L.scenarios.map(s=>`<div><p class="m">${e(s.k)}</p><h3>${e(s.t)}</h3><p>${e(s.p)}</p></div>`).join('');
 document.querySelectorAll('[data-until]').forEach(x=>{if(Date.now()>new Date(x.dataset.until+'T23:59'))x.textContent='Date to come'});
+/*pulse*/{
+// Market pulse. Figures come from markets.js, which tools/fetch_markets.mjs writes. With no figures, the section stays out of the page.
+const K=window.MARKETS,box=document.getElementById('pulse');
+if(K&&K.dates&&box){
+  const I={
+    usdinr:['Dollar in rupees','\u20b9',2,'A higher line means a weaker rupee. That makes oil, gold and foreign study cost more in India.'],
+    eurusd:['Euro in dollars','$',4,'A higher line means a stronger euro, which makes American goods cheaper for Europeans.'],
+    gbpusd:['Pound in dollars','$',4,'A higher line means a stronger pound, which makes imports priced in dollars cheaper in Britain.'],
+    usdjpy:['Dollar in yen','\u00a5',2,'A higher line means a weaker yen, which helps Japanese exporters and makes imports dearer in Japan.'],
+    us2:['US 2-year','',2,'This rate follows what investors expect the Federal Reserve to do over the next two years.',1],
+    us10:['US 10-year','',2,'Lenders use this rate as a starting point for mortgages, company bonds and loans to governments around the world.',1],
+    us30:['US 30-year','',2,'This is what the US government pays to borrow for thirty years.',1],
+    ea10:['Euro area 10-year','',2,'This is what the euro area governments with the top credit rating pay to borrow for ten years.',1]};
+  const G=[['Currencies',['usdinr','eurusd','gbpusd','usdjpy']],['Government borrowing costs',['us2','us10','us30','ea10']]];
+  const R={};for(const k in I){const d=[],v=[];(K.series[k]||[]).forEach((x,i)=>{if(x!==null){d.push(K.dates[i]);v.push(x)}});R[k]={d,v}}
+  const dt=(d,o)=>new Date(d+'T12:00').toLocaleDateString('en-GB',o||{day:'numeric',month:'short',year:'numeric'});
+  const txt=(k,x)=>I[k][1]+x.toLocaleString('en-GB',{minimumFractionDigits:I[k][2],maximumFractionDigits:I[k][2]}),num=(k,x)=>txt(k,x)+(I[k][4]?'<span class="pc">%</span>':'');
+  const move=(k,a,b)=>{const c=I[k][4]?b-a:(b/a-1)*100,t=Math.abs(c).toFixed(2),z=+t===0;return z?'<span class="mvt">No change</span>':`<span class="mvt ${c>0?'up':'dn'}"><i aria-hidden="true">${c>0?'\u25b2':'\u25bc'}</i><span class="vh">${c>0?'up':'down'} </span>${t}${I[k][4]?' points':'%'}</span>`};
+  const newest=G.map(g=>R[g[1][0]].d.at(-1)).sort()[0];
+  box.innerHTML=`<section class="pulse" aria-labelledby="pt"><div class="w"><div class="top"><h2 id="pt">Market pulse</h2><p class="m">Official daily figures. Choose a row to see its chart.</p></div><p class="old" id="po" data-newest="${newest}" hidden></p>
+<div class="g"><figure id="pf" hidden><div class="ft"><div><h3 id="pn"></h3><p class="fv" id="pv" aria-live="polite"></p></div><div class="seg" role="group" aria-label="Period shown">${[[1,'1 month'],[3,'3 months'],[12,'1 year']].map(([n,t])=>`<button data-span="${n}" aria-pressed="${n===12}">${t}</button>`).join('')}</div></div><div class="cw" id="pw"><svg id="pc" role="img"></svg><div class="tip" id="pp" hidden></div></div><p class="why" id="py"></p></figure>
+<div>${G.map(([t,ids])=>`<table><thead><tr><th scope="col">${t}</th><th scope="col">${dt(R[ids[0]].d.at(-1),{day:'numeric',month:'short'})}</th><th scope="col">On the day</th></tr></thead><tbody>${ids.map(k=>{const v=R[k].v;return `<tr data-k="${k}"><th scope="row"><button data-k="${k}">${I[k][0]}</button></th><td>${num(k,v.at(-1))}</td><td>${move(k,v.at(-2),v.at(-1))}</td></tr>`}).join('')}</tbody></table>`).join('')}</div></div>
+<p class="note">Sources: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">European Central Bank</a> reference rates (we work out the rates between other currencies from its euro figures) and its euro area yield curve; <a href="https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics" target="_blank" rel="noopener">US Treasury</a> par yields. Each figure is compared with the previous one published. Colours show direction, not good or bad news. Last updated ${new Date(K.checked).toLocaleString('en-GB',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'UTC'})} UTC.</p></div></section>`;
+  if(document.documentElement){
+    const $=i=>document.getElementById(i),svg=$('pc'),tip=$('pp');let sel='usdinr',span=12,geo;$('pf').hidden=false;
+    const age=(Date.now()-new Date(newest+'T12:00'))/864e5;if(age>7){$('po').hidden=false;$('po').textContent=`These figures are out of date. The newest are from ${dt(newest)}.`}
+    const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const r=R[sel],pc=I[sel][4],f=new Date(r.d.at(-1)+'T12:00');f.setMonth(f.getMonth()-span);
+      const cut=f.toISOString().slice(0,10),o=Math.max(0,r.d.findIndex(d=>d>=cut)),v=r.v.slice(o),d=r.d.slice(o),lo=Math.min(...v),hi=Math.max(...v),raw=(hi-lo)/3||.01,p=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(x=>x*p).find(x=>x>=raw*.999),a=Math.floor(lo/st)*st,b=Math.ceil(hi/st)*st,M=62;
+      const X=i=>i/(v.length-1)*(W-M-6),Y=x=>10+(b-x)/(b-a)*(H-40),L=v.map((x,i)=>`${X(i).toFixed(1)},${Y(x).toFixed(1)}`).join(' '),dp=Math.max(0,Math.min(4,-Math.floor(Math.log10(st)+1e-9)+(String(st/p).includes('.')?1:0)));geo={X,Y,v,d,W,M};
+      let g='';for(let t=a;t<=b+st/9;t+=st)g+=`<line class="gr" x1="0" x2="${W-M}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${W-M+8}" y="${Y(t)+4}">${t.toFixed(dp)}${pc?'%':''}</text>`;
+      const n=W<480?3:5;for(let i=0;i<n;i++){const j=Math.round(i/(n-1)*(v.length-1));g+=`<text x="${X(j)}" y="${H-6}" text-anchor="${i?i===n-1?'end':'middle':'start'}">${dt(d[j],span>6?{month:'short',year:'numeric'}:{day:'numeric',month:'short'})}</text>`}
+      svg.innerHTML=`${g}<polygon class="ar" points="0,${H-30} ${L} ${X(v.length-1)},${H-30}"/><polyline class="ln" points="${L}"/><circle class="end" cx="${X(v.length-1)}" cy="${Y(v.at(-1))}" r="5"/><g visibility="hidden"><line class="cr" y1="6" y2="${H-30}"/><circle class="end" r="5"/></g>`;
+      svg.setAttribute('aria-label',`Line chart of ${I[sel][0]}, from ${txt(sel,v[0])}${pc?'%':''} on ${dt(d[0])} to ${txt(sel,v.at(-1))}${pc?'%':''} on ${dt(d.at(-1))}`);
+      $('pn').textContent=I[sel][0];$('pv').innerHTML=`<b>${num(sel,v.at(-1))}</b> ${move(sel,v[0],v.at(-1))} <span class="m">over ${span===1?'one month':span===3?'three months':'one year'}</span>`;$('py').textContent=I[sel][3];
+      box.querySelectorAll('tr[data-k]').forEach(x=>{const y=x.dataset.k===sel;x.classList.toggle('on',y);x.querySelector('button').setAttribute('aria-pressed',y)});
+      box.querySelectorAll('[data-span]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.span===span))};
+    const over=ev=>{if(!geo)return;const l=svg.getBoundingClientRect().left,i=Math.max(0,Math.min(geo.v.length-1,Math.round((ev.clientX-l)/(geo.W-geo.M-6)*(geo.v.length-1)))),x=geo.X(i),h=svg.lastElementChild,[c,q]=h.children;
+      h.setAttribute('visibility','visible');c.setAttribute('x1',x);c.setAttribute('x2',x);q.setAttribute('cx',x);q.setAttribute('cy',geo.Y(geo.v[i]));tip.hidden=false;tip.textContent=`${dt(geo.d[i])}: ${txt(sel,geo.v[i])}${I[sel][4]?'%':''}`;tip.style.left=Math.max(0,Math.min(geo.W-tip.offsetWidth,x-tip.offsetWidth/2))+'px'};
+    $('pw').addEventListener('pointermove',over);$('pw').addEventListener('pointerdown',over);$('pw').addEventListener('pointerleave',()=>{tip.hidden=true;svg.lastElementChild&&svg.lastElementChild.setAttribute('visibility','hidden')});
+    box.addEventListener('click',ev=>{const s=ev.target.closest('[data-span]'),k=ev.target.closest('[data-k]');if(s)span=+s.dataset.span;else if(k){sel=k.dataset.k;if(innerWidth<861)$('pf').scrollIntoView({block:'start'})}else return;tip.hidden=true;draw()});
+    const ro=new ResizeObserver(draw);ro.observe(svg)}
+}}/*/pulse*/
 $('three').innerHTML=P.slice(1,4).map(p=>`<article>${kick(p)}<h2 class="t"><a href="#${p.slug}">${e(p.title)}</a></h2><p>${e(p.dek)}</p>${chart(p.chart)}</article>`).join('');
 $('next').innerHTML=P.slice(0,4).map(p=>`<li><div><p class="m">${e(S.sections[p.section].name)}</p><h3 class="t"><a href="#${p.slug}">${e(p.scenarios[0].t)}</a></h3></div><p>${e(p.scenarios[0].p)}</p><div><p class="m">Sign to watch</p><p>${e(p.signal.replace(/ ?\[\d+\]/g,''))}</p></div></li>`).join('');
 $('diary').innerHTML=S.diary.map(d=>`<li><b>${e(d.when)}</b><div><strong>${e(d.what)}</strong>${e(d.why)}</div></li>`).join('');
