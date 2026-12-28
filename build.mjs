@@ -70,7 +70,7 @@ const page = (hash, root, notFound) => {
   else h = h.replace(`<li><a href="#${p ? p.section : hash}">`, m => m.replace('>', '>').replace('">', '" aria-current="page">'));
   if (C.contact) h = h.replace('Contact address: to be added before launch.', () => `Contact: <a href="mailto:${esc(C.contact)}">${esc(C.contact)}</a>`);
   h = h.replace(/href="#([\w-]+)"/g, (m, x) => x in dir ? `href="${(root + dir[x]) || './'}"` : m);
-  h = h.replace(/url\(fonts\//g, `url(${root}fonts/`);
+  h = h.replace(/url\((fonts|img)\//g, (m, d) => `url(${root}${d}/`);
 
   const desc = p ? p.dek : s ? s.about : 'World finance explained in plain English, with what may happen next.';
   const img = p && fs.existsSync(`assets/share-${p.slug}.png`) ? `share-${p.slug}.png` : 'share.png';
@@ -123,7 +123,7 @@ q.addEventListener('input',go);go();`;
 fs.rmSync(OUT, { recursive: true, force: true });
 for (const k of Object.keys(dir)) page(k, '../'.repeat(dir[k].split('/').length - 1));
 page('about', URL_ ? new URL(URL_ + '/').pathname : '', true);
-fs.cpSync('src/fonts', OUT + '/fonts', { recursive: true });
+for (const d of ['fonts', 'img']) fs.cpSync('src/' + d, OUT + '/' + d, { recursive: true });
 for (const f of fs.readdirSync('assets')) fs.copyFileSync('assets/' + f, OUT + '/' + f);
 put('.nojekyll', '');
 if (URL_) {
