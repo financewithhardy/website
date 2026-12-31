@@ -60,7 +60,7 @@ const put = (f, t) => {
 const page = (hash, root, notFound) => {
   const { els, title } = render(hash);
   const p = S.posts.find(x => x.slug === hash), s = S.sections[hash];
-  const view = p ? 'art' : hash === 'markets' ? hash : s || hash === 'search' ? 'list' : hash;
+  const view = p ? 'art' : hash === 'markets' || hash === 'industry' ? hash : s || hash === 'search' ? 'list' : hash;
   let h = tpl.replace(/<!--view:(\w+)-->([\s\S]*?)<!--\/view:\1-->/g, (m, v, b) => v === view ? b.replace(/(id="v-\w+"[^>]*?) hidden>/, '$1>') : '');
   for (const [id, e] of Object.entries(els)) {
     const t = e.innerHTML || esc(e.textContent);
