@@ -4,7 +4,8 @@ const R = 'docs', files = fs.readdirSync(R, { recursive: true }).map(String).fil
 let bad = 0; const fail = (f, m) => { bad++; console.log('PROBLEM', f + ':', m); };
 for (const f of files) {
   const h = fs.readFileSync(path.join(R, f), 'utf8');
-  if (/href="#(?!main)/.test(h) || h.includes('<!--view:')) fail(f, 'unconverted link or marker');
+  if (/href="#(?!main|at-)/.test(h) || h.includes('<!--view:')) fail(f, 'unconverted link or marker');
+  for (const [, i] of h.matchAll(/href="#(at-[\w-]+)"/g)) if (!h.includes(`id="${i}"`)) fail(f, 'link to a missing part of the page: ' + i);
   if (/>undefined<|>NaN<|undefined%|NaN%/.test(h)) fail(f, 'missing value in the page');
   for (const [, u] of h.matchAll(/(?:href|src)="([^"#:]+)"/g)) {
     let t = u.startsWith('/') ? path.join(R, u) : path.join(R, path.dirname(f), u);

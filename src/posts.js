@@ -71,6 +71,53 @@ window.SITE = {
       commodities: { t: "World Bank commodity prices", u: "https://www.worldbank.org/en/research/commodity-markets" }
     }
   },
+  // The Industry page. Each entry has a headline, one sentence, a chart and a source.
+  // Chart types: cols (over time), split (two shares), bars, div (rises and falls), cents (share of 100). "hi" picks out one bar.
+  // The newest industry article leads the page and takes the place of the entry named in its `industry` field.
+  industry: {
+    items: [
+      { id: "banking", art: "bank", name: "Banking", title: "US banks earned less than in spring, but more than a year ago",
+        text: "Profit fell 5.9% from the second quarter. Lending still grew 7.5% in a year.",
+        chart: { type: "cols", pre: "$", unit: "bn", hi: 4, rows: [["Q3 25", 79.3], ["Q4", 77.7], ["Q1 26", 80.5], ["Q2", 90.1], ["Q3", 84.8]] },
+        note: "Net income of federally insured US banks. Each bar covers three months.", source: { t: "FDIC", u: "https://www.fdic.gov/quarterly-banking-profile/quarterly-banking-profile-q3-2026" } },
+      { id: "technology", art: "tech", name: "Technology", title: "Chip sales are set to more than double in one year",
+        text: "Most of the rise is memory, the chips that store data.",
+        chart: { type: "cols", pre: "$", unit: "bn", hi: 1, rows: [["2025", 796], ["2026", 1803], ["2027", 2599]] },
+        note: "World chip sales. 2026 and 2027 are forecasts.", source: { t: "WSTS", u: "https://www.wsts.org/esraCMS/extension/media/f/WST/7884/WSTS-Autumn-FC-Release-2026-12-01-draft.pdf" } },
+      { id: "energy", art: "energy", name: "Energy", title: "Clean energy gets almost twice the money that fossil fuels do",
+        text: "Spending on power grids is up nearly 20%. Oil investment is falling for a third year.",
+        chart: { type: "split", pre: "$", unit: "tn", hi: 0, rows: [["Clean energy", 2.2], ["Fossil fuels", 1.2]] },
+        note: "World investment, 2026 estimate made in May. Clean energy includes grids, storage, nuclear and energy saving.", source: { t: "IEA", u: "https://www.iea.org/news/impacts-of-middle-east-conflict-set-to-reshape-energy-investment-plans-as-disruptions-put-focus-on-security" } },
+      { id: "automobile", art: "auto", name: "Automobile", title: "One in four new cars is electric. In India, it is about one in 25",
+        text: "China is far ahead of the other large markets.",
+        chart: { type: "bars", unit: "%", hi: 2, rows: [["China", 55], ["Europe", 28], ["World", 25], ["United States", 10], ["India", 4]] },
+        note: "Share of new cars sold in 2025, counting plug-in hybrids. China, US and India are rounded.", source: { t: "IEA", u: "https://www.iea.org/reports/global-ev-outlook-2026/trends-in-electric-cars" } },
+      { id: "healthcare", art: "health", name: "Healthcare", title: "US spending on medicines rose faster than on hospitals or doctors",
+        text: "The US spent $5.7 trillion on health in 2025, or 18.5% of its economy.",
+        chart: { type: "bars", pre: "+", unit: "%", hi: 0, rows: [["Medicines", 10.2], ["Hospitals", 9.7], ["All health", 7.6], ["Doctors, clinics", 7.2]] },
+        note: "Rise in US spending in 2025. Medicines are those sold by pharmacies.", source: { t: "CMS, the US health agency", u: "https://www.cms.gov/files/document/highlights.pdf" } },
+      { id: "consumer", art: "shop", name: "Consumer", title: "Americans now spend 18 cents of every shopping dollar online",
+        text: "The share was 17.1% a year ago, so the shift is steady but slow.",
+        chart: { type: "cents", value: 17.9, on: "Online", off: "Everything else" },
+        note: "US retail sales, third quarter 2026, first estimate. Each square is one cent of a dollar.", source: { t: "US Census Bureau", u: "https://www.census.gov/retail/ecommerce.html" } },
+      { id: "manufacturing", art: "factory", name: "Manufacturing", title: "Factories grew in Asia and shrank in Europe",
+        text: "World output rose 1.0% in the third quarter, led by machinery and electronics.",
+        chart: { type: "div", pre: "+", unit: "%", hi: 0, rows: [["Asia, Pacific", 1.8], ["North America", 0.1], ["Africa", 0.1], ["Latin America", -0.4], ["Europe", -0.5]] },
+        note: "Output in the third quarter of 2026 compared with the second.", source: { t: "UNIDO, the UN industry agency", u: "https://stat.unido.org/portal/storage/file/publications/qiip/World_Manufacturing_Report_2026_Q3.pdf" } }
+    ],
+    // One company, from its own published results. Sales and profit are in billions of dollars.
+    company: {
+      title: "Micron keeps 74 cents of every dollar of sales",
+      text: "A year ago the memory maker kept 38 cents as profit. Memory prices rose again in its latest quarter. Micron also expects the number of PCs sold to fall by at least a tenth in both 2026 and 2027.",
+      now: { sales: 63.6, profit: 47.2 }, ago: { sales: 13.6, profit: 5.2 },
+      units: [["Cloud memory", 5.3, 20.9], ["Data centres", 2.4, 20.9], ["Phones and PCs", 4.3, 13.5], ["Cars and other devices", 1.7, 8.3]],
+      note: "Quarters to 3 December 2026 and 27 November 2025. The coloured part of each bar is profit after tax. Not investment advice.",
+      sources: [
+        { t: "Micron results", u: "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000042/a2027q1ex991-pressrelease.htm" },
+        { t: "management remarks", u: "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf" }
+      ]
+    }
+  },
   posts: [
     {
       slug: "us-chip-curbs-tighten-in-steps",
@@ -175,6 +222,7 @@ window.SITE = {
     },
     {
       slug: "memory-chip-boom",
+      industry: "technology",
       big: { n: "79%", t: "of this year's chip growth is memory" },
       brief: ["Chip sales are forecast to reach $1.8 trillion in 2026, more than double last year.", "Most of the jump is memory chips, helped by higher prices. Without them, growth is about 38%.", "Growth built on prices can reverse quickly when new supply arrives."],
       section: "industry",

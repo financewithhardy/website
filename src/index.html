@@ -304,13 +304,41 @@ figure{margin:0}figcaption b{display:block;font-size:16px;line-height:1.3}figcap
 .dk td i{font-style:normal;font-size:10px;margin-right:5px;vertical-align:2px}.dk .up{color:var(--up)}.dk .dn{color:var(--dn)}
 .mk .hb{display:grid;gap:10px;margin-top:16px;font:15px/1.3 var(--ui)}.hb>div{display:grid;grid-template-columns:104px minmax(0,1fr) 58px;gap:10px;align-items:center}
 .hb .tr{height:20px;position:relative}.hb i{position:absolute;inset-block:0;background:var(--bar)}.hb>div:first-child i{background:var(--hi)}.hb b{font:600 15px var(--mono);text-align:right}
-.mk .ls{margin-top:44px;border-top:3px double var(--rule);padding-top:22px}.ls h2{font-size:30px;font-weight:900;margin-bottom:16px}.ls>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px 32px}.ls h3{font-size:22px;font-weight:700}.ls .m{margin-top:8px}
+.ls{margin-top:44px;border-top:3px double var(--rule);padding-top:22px}.ls h2{font-size:30px;font-weight:900;margin-bottom:16px}.ls>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px 32px}.ls h3{font-size:22px;font-weight:700}.ls .m{margin-top:8px}
 @media(max-width:900px){.mk .ld{grid-template-columns:minmax(0,1fr)}.mk aside{border:0;border-top:1px solid var(--rule);padding:22px 0 0}}
 @media(max-width:700px){.mk .dk{grid-template-columns:minmax(0,1fr)}.dk article,.dk article:nth-child(even){padding:22px 0 26px;border-left:0}.dk article+article{border-top:1px solid var(--rule)}
 .gap .gr{grid-template-columns:minmax(0,1fr) 58px 58px;gap:4px 8px;padding:8px 0}.gap .tk{grid-row:2;grid-column:1/-1}.gap .ax{padding:0;display:block}.gap .ax>:not(.tk){display:none}}
 </style>
   <div id="v-markets" class="w mk" hidden></div>
 <!--/view:markets-->
+<!--view:industry-->
+<style>
+/* Industry page: a street of seven industries, the lead article and one company, then a story and a chart for each industry */
+.ind{--mono:"IBM Plex Mono",Menlo,monospace;padding-block:34px 60px}
+.ind h1{font-size:clamp(40px,5.4vw,64px);font-weight:900}.ind .in{font-size:19px;margin:8px 0 24px}.ind .s{font:13px/1.45 var(--ui);color:var(--mute);margin-top:14px}
+.street{--d:light-dark(#2b2320,#8d807a);--g:light-dark(#b9afab,#5a4e4c);--p:light-dark(#efe1d8,#e9e0db);--sp:clamp(10px,2vw,28px);border:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 var(--sp);padding-top:10px}
+.street a{padding:0;border:0;display:flex;flex-direction:column;justify-content:flex-end;text-align:center}.street span{border-top:3px solid var(--rule);margin-inline:calc(var(--sp)/-2);padding:10px 2px 14px}.street a:first-child span{margin-left:0}.street a:last-child span{margin-right:0}
+.street a:hover span{text-decoration:underline;text-underline-offset:4px}.street svg{display:block;width:100%;transition:transform .2s;transform-origin:50% 100%}.street a:hover svg{transform:scale(1.05)}
+.street .a{fill:var(--hi)}.street .d{fill:var(--d)}.street .g{fill:var(--g)}.street .p{fill:var(--p)}.street .y{fill:var(--mark)}.street .l,.street .ly{fill:none;stroke:var(--d);stroke-width:3}.street .ly{stroke:var(--mark);stroke-width:2.5}
+.ind .ld{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px;border-top:3px double var(--rule);padding-top:26px;margin-top:10px}.ind .ld h2{font-size:clamp(32px,3.7vw,46px);font-weight:900;letter-spacing:-.012em;margin-top:6px}.ind .ld .d{font-size:18px;line-height:1.5;margin:12px 0 10px}.ind .ld figure:not(.tow){margin-top:22px;border-top:1px solid var(--hair);padding-top:16px}.ind .ld .tow{margin-top:22px}.ind .ld .stk .bar{height:46px}
+.ind aside{border-left:1px solid var(--hair);padding-left:36px}.ind aside h3{font-size:31px;font-weight:700;margin-top:6px}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px;border-top:1px solid var(--rule)}.six article{padding:22px 28px 28px;border-left:1px solid var(--hair);display:flex;flex-direction:column}.six article:nth-child(3n+1){padding-left:0;border-left:0}.six article:nth-child(3n){padding-right:0}.six article:nth-child(n+4){border-top:1px solid var(--rule)}.six article:last-child:nth-child(3n+1){grid-column:1/-1;padding-right:0}
+.six h3{font-size:25px;font-weight:700;margin:5px 0 8px}.six p{line-height:1.5}.six .s{margin-top:auto;padding-top:16px}[id^=at-]{scroll-margin-top:12px}
+.ind i.on{background:var(--hi)}
+.gc{display:flex;gap:10px;margin-top:18px;align-items:flex-end;font-family:var(--ui)}.gc>div{flex:1;font-size:13px;color:var(--mute)}.gc b{display:block;font:600 14px var(--mono);color:var(--ink);margin-bottom:5px;white-space:nowrap}.gc i{display:block;background:var(--bar)}.gc span{display:block;border-top:1px solid var(--rule);padding-top:5px}
+.gs{display:flex;gap:3px;margin-top:18px;font-family:var(--ui)}.gs>div{height:112px;background:var(--bar);color:light-dark(#17120f,#fff);padding:12px;display:flex;flex-direction:column;justify-content:space-between}.gs .on{background:var(--hi);color:light-dark(#fff,#17120f)}.gs b{font:600 24px/1 var(--mono)}.gs span{font-size:15px;font-weight:600;line-height:1.2}
+.gb{display:grid;gap:9px;margin-top:18px;font:15px/1.25 var(--ui)}.gb>div{display:grid;grid-template-columns:108px minmax(0,1fr) 54px;gap:10px;align-items:center}.gb u{height:20px;position:relative}.gb i{position:absolute;inset-block:0;background:var(--bar)}.gb b{font:600 15px var(--mono);text-align:right}
+.gw{margin-top:18px;font:14px/1.3 var(--ui)}.gw>div{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px}.gw i{aspect-ratio:1;background:var(--bar)}.gw p{display:flex;gap:18px;margin-top:10px}.gw span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;background:var(--bar);vertical-align:-1px}.gw .on::before{background:var(--hi)}
+.mi{display:grid;gap:12px;margin-top:18px;font:15px/1.3 var(--ui)}.mi>div>div{height:26px;background:var(--bar);margin:4px 0}.mi i{display:block;height:100%}.mi b{font:600 14px var(--mono)}
+.ind table{width:100%;border-collapse:collapse;font-family:var(--ui);margin-top:20px}.ind caption{text-align:left;font-weight:700;font-size:15px;padding-bottom:6px}.ind :is(th,td){border-top:1px solid var(--hair);padding:6px 0;text-align:right;font-size:15px}.ind tr>:first-child{text-align:left;font-weight:500}.ind thead th{font-size:13px;font-weight:500;color:var(--mute);border:0;padding:0}.ind td{font:600 15px var(--mono)}
+@media(max-width:1000px){.street a{font-size:14px}.six{grid-template-columns:repeat(2,minmax(0,1fr))}.six article:nth-child(n){grid-column:auto;padding:22px 24px 26px 0;border-left:0;border-top:1px solid var(--rule)}.six article:nth-child(even){padding:22px 0 26px 24px;border-left:1px solid var(--hair)}.six article:nth-child(-n+2){border-top:0}}
+@media(max-width:900px){.ind .ld{grid-template-columns:minmax(0,1fr)}.ind aside{border:0;border-top:1px solid var(--rule);padding:22px 0 0}}
+@media(max-width:700px){.street{--sp:10px;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:12px}.street a{font-size:13px}.street span{padding:8px 0 6px}.street a:nth-child(5) span{margin-left:0}.street a:nth-child(4) span{margin-right:0}
+.six{grid-template-columns:minmax(0,1fr)}.six article:nth-child(n){padding:22px 0 26px;border-left:0}.six article+article:nth-child(n){border-top:1px solid var(--rule)}.gc{gap:6px}.gc b{font-size:12.5px}}
+.ls{margin-top:44px;border-top:3px double var(--rule);padding-top:22px}.ls h2{font-size:30px;font-weight:900;margin-bottom:16px}.ls>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px 32px}.ls h3{font-size:22px;font-weight:700}.ls .m{margin-top:8px}
+</style>
+  <div id="v-industry" class="w ind" hidden></div>
+<!--/view:industry-->
 <!--view:art-->
   <article id="v-art" hidden></article>
 <!--/view:art-->
@@ -501,6 +529,35 @@ const marketsPage=()=>{
 <aside>${L?`<p class="k">Lead article</p>${H(L)}<p class="d">${e(L.dek)}</p><p class="m">${meta(L)}</p>`:''}${O[0]?`<div class="nd">${H(O[0])}<p class="m">${meta(O[0])}</p></div>`:''}<h2 class="nh">Next inflation figures</h2><ul class="nx">${Q.next.map(x=>`<li><b data-until="${e(x.until)}">${e(x.when)}</b>${e(x.what)}</li>`).join('')}</ul></aside></section>
 <section class="dk" aria-label="Markets by topic">${D.join('')}</section>${O.length>1?`<section class="ls"><h2>More on markets</h2><div>${O.slice(1).map(p=>`<article>${H(p)}<p class="m">${meta(p)}</p></article>`).join('')}</div></section>`:''}`};
 /*/marketspage*/
+/*industrypage*/
+const industryPage=()=>{
+  const I=S.industry,[L,...O]=P.filter(p=>p.section==='industry'),link=s=>`<a href="${e(s.u)}" target="_blank" rel="noopener">${e(s.t)}</a>`;
+  // Drawings: one 150 x 140 scene per industry, standing on a shared ground line.
+  const R=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${c}"/>`,Q=(d,c)=>`<path d="${d}" class="${c}"/>`,C=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" class="${c}"/>`;
+  const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+  const ART={
+   bank:Q('M12 52 75 16l63 36z','a')+C(75,39,8,'y')+R(14,52,122,9,'d')+R(22,61,106,59,'p')+rep(5,i=>R(26+i*22,61,10,59,'d'))+R(14,120,122,8,'g')+R(6,128,138,12,'d'),
+   tech:rep(5,i=>R(37+i*17,22,7,118,'g'))+rep(5,i=>R(16,43+i*17,118,7,'g'))+R(26,33,98,98,'d')+R(42,49,66,66,'a')+rep(3,i=>rep(3,j=>R(50+i*18,57+j*18,14,14,i===1&&j===1?'y':'p')))+C(35,42,3,'p'),
+   energy:Q('M104 140 108 48h4l4 92z','d')+Q('M110 48 106 4c5 6 8 24 4 44zM110 48 148 70c-9 1-26-7-38-22zM110 48 74 73c3-8 17-21 36-25z','a')+C(110,48,5,'y')+rep(2,i=>Q(`M${4+i*42} 122l12-34h34l-12 34z`,'d')+Q(`M${10+i*42} 118l4-11h11l-4 11zM${26+i*42} 118l4-11h10l-4 11zM${15+i*42} 103l4-11h10l-4 11zM${31+i*42} 103l4-11h10l-4 11z`,'g')+R(24+i*42,122,4,18,'d')),
+   auto:R(119,58,22,82,'d')+R(124,64,12,14,'y')+Q('M119 92c-14 0-6 22-22 20','l')+Q('M4 126v-20c0-6 4-9 12-11l16-3 16-20c3-4 6-5 11-5h22c6 0 9 2 12 6l12 19c7 2 9 6 9 12v22z','a')+Q('M39 92l13-16c1-2 3-2 5-2h7v18zM70 74h11c3 0 5 1 6 3l9 15H70z','p')+C(32,126,14,'d')+C(32,126,6,'g')+C(88,126,14,'d')+C(88,126,6,'g'),
+   health:R(8,74,134,66,'g')+R(42,28,66,112,'p')+R(42,28,66,6,'d')+Q('M68 42h14v12h12v14H82v12H68V68H56V54h12z','a')+rep(2,i=>rep(2,j=>R(15+i*106-(i?4:0),84+j*24,16,14,'d')))+rep(4,i=>R(49+i*14,92,8,12,'d'))+R(62,112,26,28,'d')+R(74,112,2,28,'p'),
+   shop:R(14,34,122,106,'p')+R(14,24,122,16,'d')+rep(8,i=>Q(`M${8+i*16.75} 44h16.75v20a8.4 8.4 0 0 1-16.75 0z`,i%2?'p':'a'))+R(22,84,62,42,'d')+R(94,82,32,58,'a')+C(100,112,2.5,'y')+Q('M34 126v-18h16v18z','y')+Q('M38 108c0-9 8-9 8 0','ly')+Q('M58 126v-26h18v26z','p')+R(14,130,80,10,'g'),
+   factory:R(98,20,13,72,'d')+R(119,34,13,60,'d')+C(100,11,8,'g')+C(88,5,5,'g')+C(122,24,7,'g')+Q('M6 140V74l28-22v22l28-22v22l28-22v22h54v66z','a')+rep(5,i=>R(16+i*25,94,15,16,i===2?'y':'p'))+R(60,120,28,20,'d')};
+  const on=(c,i)=>i===c.hi?' class="on"':'',top=c=>Math.max(...c.rows.map(r=>r[1])),low=c=>Math.min(0,...c.rows.map(r=>r[1]));
+  const val=(c,v)=>v<0?`\u2212${Math.abs(v)}${c.unit}`:`${c.pre==='+'&&!v?'':c.pre||''}${v.toLocaleString('en-GB')}${c.unit}`;
+  const hbars=c=>{const a=low(c),w=top(c)-a||1;return `<div class="gb">${c.rows.map((r,i)=>`<div><span>${e(r[0])}</span><u><i style="left:${(Math.min(0,r[1])-a)/w*100}%;width:${Math.abs(r[1])/w*100}%"${on(c,i)}></i></u><b>${val(c,r[1])}</b></div>`).join('')}</div>`};
+  const draw={
+    cols:c=>`<div class="gc">${c.rows.map((r,i)=>`<div><b>${val(c,r[1])}</b><i style="height:${(r[1]/top(c)*130).toFixed(1)}px"${on(c,i)}></i><span>${e(r[0])}</span></div>`).join('')}</div>`,
+    split:c=>`<div class="gs">${c.rows.map((r,i)=>`<div style="flex:${r[1]}"${on(c,i)}><b>${val(c,r[1])}</b><span>${e(r[0])}</span></div>`).join('')}</div>`,
+    bars:hbars,div:hbars,
+    cents:c=>`<div class="gw"><div aria-hidden="true">${rep(100,i=>`<i${Math.floor(i/20)+i%20*5<Math.round(c.value)?' class="on"':''}></i>`)}</div><p><span class="on">${e(c.on)}, ${c.value}%</span><span>${e(c.off)}</span></p></div>`};
+  const H=(p,h)=>`<${h} class="t"><a href="#${p.slug}">${e(p.title)}</a></${h}>`,led=L&&I.items.find(x=>x.id===L.industry),K=I.company,big=Math.max(K.now.sales,K.ago.sales);
+  return `<h1 tabindex="-1">${e(S.sections.industry.name)}</h1><p class="in">${e(S.sections.industry.about)}</p>
+<nav class="street" aria-label="Industries on this page">${I.items.map(x=>`<a href="#at-${x.id}"><svg viewBox="0 0 150 140" aria-hidden="true">${ART[x.art]}</svg><span>${e(x.name)}</span></a>`).join('')}</nav>
+<section class="ld">${L?`<div${led?` id="at-${led.id}"`:''}><p class="k">${led?e(led.name):'Lead article'}</p>${H(L,'h2')}<p class="d">${e(L.dek)}</p><p class="m">${meta(L)}</p>${chart(L.chart)}</div>`:''}
+<aside><p class="k">Company in focus</p><h3>${e(K.title)}</h3><p class="d">${e(K.text)}</p><div class="mi">${[['Year ago',K.ago],['Now',K.now]].map(([t,x])=>`<div><span>${t}</span><div style="width:${x.sales/big*100}%"><i class="on" style="width:${x.profit/x.sales*100}%"></i></div><b>$${x.sales}bn sales, $${x.profit}bn profit</b></div>`).join('')}</div><table><caption>Sales by business, billions of dollars</caption><thead><tr><th scope="col">Business</th><th scope="col">Year ago</th><th scope="col">Now</th></tr></thead><tbody>${K.units.map(u=>`<tr><th scope="row">${e(u[0])}</th><td>${u[1].toFixed(1)}</td><td>${u[2].toFixed(1)}</td></tr>`).join('')}</tbody></table><p class="s">${e(K.note)} Sources: ${K.sources.map(link).join(', ')}.</p></aside></section>
+<section class="six" aria-label="Industry by industry">${I.items.filter(x=>x!==led).map(x=>`<article id="at-${x.id}"><p class="k">${e(x.name)}</p><h3>${e(x.title)}</h3><p>${e(x.text)}</p>${draw[x.chart.type](x.chart)}<p class="s">${e(x.note)} Source: ${link(x.source)}.</p></article>`).join('')}</section>${O.length?`<section class="ls"><h2>More on industry</h2><div>${O.map(p=>`<article>${H(p,'h3')}<p class="m">${meta(p)}</p></article>`).join('')}</div></section>`:''}`};
+/*/industrypage*/
 /*charts*/{
 // Draws every svg[data-chart] at its own width: a dashed line (a) and a solid line (b) over the labels in x.
 const draw=s=>{const o=JSON.parse(s.dataset.chart),w=s.clientWidth,h=s.clientHeight;if(!w)return;const n=o.x.length,X=i=>2+i/(n-1)*(w-52),Y=v=>14+(o.hi-v)/(o.hi-o.lo)*(h-46),P=a=>a.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' '),t=(x,y,a,c,s)=>`<text x="${x}" y="${y}" text-anchor="${a}"${c?` class="${c}"`:''}>${s}</text>`;
@@ -515,14 +572,15 @@ if(document.documentElement){const ro=new ResizeObserver(l=>l.forEach(x=>draw(x.
 
 let first=true;
 const route=()=>{
-  const h=location.hash.slice(1);if(h==='main')return;
+  let h=location.hash.slice(1);const at=h.startsWith('at-');if(h==='main'||at&&!first)return;if(at)h='industry';
   const p=P.find(x=>x.slug===h),s=S.sections[h];
-  const v=p?'art':h==='markets'?h:s||h==='search'?'list':h==='about'||h==='disclaimer'?h:'home';
-  for(const x of['home','markets','list','art','about','disclaimer'])$('v-'+x).hidden=x!==v;
+  const v=p?'art':h==='markets'||h==='industry'?h:s||h==='search'?'list':h==='about'||h==='disclaimer'?h:'home';
+  for(const x of['home','markets','industry','list','art','about','disclaimer'])$('v-'+x).hidden=x!==v;
   if(p)article(p);
   if(v==='markets'){$('v-markets').innerHTML=marketsPage();past();window.drawCharts&&window.drawCharts()}
+  if(v==='industry')$('v-industry').innerHTML=industryPage();
   if(v==='list'){$('sbox').hidden=!!s;$('cnt').hidden=!!s;$('lh').textContent=s?s.name:'Search';$('ld').textContent=s?s.about:'Look through every article on the site.';if(s)$('items').innerHTML=items(P.filter(x=>x.section===h));else find()}
-  const cur=p?p.section:v==='list'||v==='markets'||v==='about'?h:v==='home'?'home':'';
+  const cur=p?p.section:v==='list'||v==='markets'||v==='industry'||v==='about'?h:v==='home'?'home':'';
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   const T={about:'About',disclaimer:'Disclaimer',search:'Search'}[h];
   document.title=(p?p.title+' | ':s?s.name+' | ':T?T+' | ':'')+'Finance with Hardy';
