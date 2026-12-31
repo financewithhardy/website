@@ -73,6 +73,55 @@ window.SITE = {
   },
   posts: [
     {
+      slug: "us-chip-curbs-tighten-in-steps",
+      big: { n: "Day 150", t: "when rules on chipmaking machines are due" },
+      brief: ["A US law limiting advanced chip sales to China is due to take effect around 1 January.", "Rules on chipmaking machines, including those made by US allies, are due about five months later.", "China has promised a response but has not said what it would be."],
+      section: "trade",
+      date: "2026-12-31",
+      title: "US chip curbs on China are set to tighten in steps",
+      dek: "The law is due to start around 1 January. The part that reaches machine makers in other countries comes later, just before a US-China trade truce runs out.",
+      chart: {
+        type: "bars", max: 365,
+        title: "When each part of the US chip law is due",
+        note: "Days after the bill becomes law, expected around 1 January 2027. These are legal deadlines. The one for machines can be extended once, by up to 90 days.",
+        rows: [
+          { l: "Licences for advanced AI chips", v: 0, t: "At once" },
+          { l: "Rules on using chips remotely", v: 60, t: "60 days" },
+          { l: "Rules on chipmaking machines", v: 150, t: "150 days", hi: 1 },
+          { l: "Draft rules on tracking chips", v: 270, t: "270 days" },
+          { l: "Chip tracking required", v: 365, t: "1 year" }
+        ]
+      },
+      body: [
+        { h: "What happened" },
+        { p: "A US law that tightens limits on selling advanced chips to China is due to take effect around 1 January. President Donald Trump said on 27 December that he would not sign it but would let it become law. [2] No one in Congress voted against it. [3]" },
+        { p: "Sellers will need a licence from the first day, and officials must refuse one for the most powerful chips. [1] AP reports that this rules out Nvidia's Blackwell chips. [2]" },
+        { h: "Why" },
+        { p: "Lawmakers from both parties were angry that restricted Nvidia chips had reached China. Trump called the law unnecessary and said it seriously damages relations with China. [2]" },
+        { h: "Why it matters" },
+        { p: "For other countries, the bigger change concerns machines. Within 150 days the US must control key chipmaking tools. If an ally that makes them has not set matching limits, the US must apply its own rules to that ally's machines. [1] ASML of the Netherlands and Tokyo Electron of Japan are among the firms exposed. [4]" },
+        { p: "By our calculation, that deadline falls around 31 May. The US-China trade truce ends about six weeks later, on 10 July. [5]" },
+        { p: "China says it will retaliate. [6] It processes around 90% of the world's rare earths, metals that many high-tech products need, so its answer could reach factories far away. [4] On 28 December, South Korea's main share index lost about 2% as chipmakers fell. [7]" },
+        { h: "What is still unknown" },
+        { p: "China has not named any measures. The US could also delay the machine rules once, by up to 90 days. [1]" }
+      ],
+      scenarios: [
+        { k: "Most likely", t: "A tense truce", p: "China could answer with limited steps while talks continue. The truce may hold until July." },
+        { k: "Better", t: "Allies find common ground", p: "The Netherlands and Japan could agree matching limits, or the US may use its extension. Firms would have more time to adjust." },
+        { k: "Worse", t: "Rare earths become the reply", p: "China could restrict rare earth exports widely. Makers of cars, electronics and chips may then face shortages." }
+      ],
+      signal: "Whether China formally confirms by 10 January, when the truce was first due to end, that its pause on wider rare earth controls continues. [5] [6]",
+      sources: [
+        { t: "US Congress, Export Controls Modernization Act of 2026 (S. 6088), final text", u: "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm" },
+        { t: "AP via The Korea Times, Trump says he won't sign the bill but it will become law, 28 December 2026", u: "https://www.koreatimes.co.kr/world/20261228/trump-says-he-wont-sign-chips-export-control-bill-but-it-will-become-law-without-him" },
+        { t: "Yahoo Finance, Trump won't sign chip export control bill, 27 December 2026", u: "https://finance.yahoo.com/markets/article/trump-wont-sign-chip-export-control-bill-saying-it-does-serious-damage-to-us-china-relations-221512574.html" },
+        { t: "AP via Fast Company, how the new curbs would affect China and the world, 28 December 2026", u: "https://www.fastcompany.com/91664170/trump-china-chips-ai-controls?partner=rss" },
+        { t: "AP via PBS NewsHour, US and China extend their trade truce, 24 December 2026", u: "https://www.pbs.org/newshour/politics/trump-says-hell-sign-chips-export-bill-after-announcing-extension-of-trade-truce-with-china" },
+        { t: "Nocut News, China's foreign ministry on the US law, 29 December 2026", u: "https://en.nocutnews.co.kr/news/6628187" },
+        { t: "Korea JoongAng Daily, Kospi slips over 2% on chip export curbs, 28 December 2026", u: "https://www.koreajoongangdaily.com/business/kospi-slips-over-2-on-chip-export-curb-woes/13043246" }
+      ]
+    },
+    {
       slug: "central-banks-raise-rates",
       big: { n: "9 days", t: "for three major central banks to raise rates" },
       brief: ["The US, the euro area and Japan all raised rates in December. Britain held by one vote.", "The reason is inflation, which the ECB expects to stay above its target through 2027.", "Loans could stay expensive in 2027, for companies, governments and emerging economies."],
