@@ -120,6 +120,56 @@ window.SITE = {
   },
   posts: [
     {
+      slug: "us-copper-tariff-stockpile",
+      big: { n: "1.7m", t: "tonnes of refined copper the US imported in 2025, an estimate" },
+      brief: ["The US now charges 15% on refined copper imports. The rate rises to 30% in 2028.", "US imports nearly doubled in 2025, so a lot of metal is already in the country.", "The squeeze could be felt more outside the US, where less copper is left."],
+      section: "trade",
+      date: "2027-01-01",
+      title: "The US stocked up on copper before its new tariff",
+      dek: "A 15% tax on refined copper began on 1 January, and prices jumped at the news. Buyers outside the US may feel it as much as those inside.",
+      chart: {
+        type: "bars", max: 1700,
+        title: "Refined copper imported by the US",
+        note: "Thousand tonnes a year. The 2025 figure is an estimate by the US Geological Survey.",
+        rows: [
+          { l: "2021", v: 919, t: "919" },
+          { l: "2022", v: 732, t: "732" },
+          { l: "2023", v: 771, t: "771" },
+          { l: "2024", v: 903, t: "903" },
+          { l: "2025", v: 1700, t: "1,700", hi: 1 }
+        ]
+      },
+      body: [
+        { h: "What happened" },
+        { p: "On 30 December President Donald Trump ordered a 15% tariff on refined copper, the purified metal used to make wire and pipe. It took effect on 1 January 2027 and rises to 30% a year later. [1] [2]" },
+        { p: "Copper in New York rose by more than 18% at one point on 31 December. In London, the world benchmark, it rose by up to 9%. [4] [5] Much of that faded. By 11:20 GMT New York was up 9% and London 1%. [4]" },
+        { h: "Why" },
+        { p: "The White House says the US depends too much on foreign refining, and calls that a security risk. [2] The rates are not new. They were set out as a plan in July 2025, but analysts say markets had stopped expecting them, at least so soon. [5] [6]" },
+        { h: "Why it matters" },
+        { p: "Traders had already shipped large amounts to the US in case a tariff came. [7] Imports reached an estimated 1.7 million tonnes in 2025, up from 903,000 in 2024. [3] That stock could soften the blow for American buyers. ING, a bank, says US prices may not rise by the full 15%. [7]" },
+        { p: "Other countries have the opposite problem. The flow to the US drained supplies elsewhere, and China, the largest user, paid record premiums for imports. [5] Because the rate doubles in 2028, traders have a reason to keep sending metal to the US during 2027. [4] [5]" },
+        { p: "Chile is by far the largest supplier to the US, so it has the most at stake. [3] The Democratic Republic of Congo and Canada are also main sources. [8] Analysts name Peru as exposed too. [6]" },
+        { h: "What is still unknown" },
+        { p: "The order lets officials pause or change the tariff for countries that agree trade deals. [1] It is not clear who might benefit. More copper products may be added in the coming weeks. [2]" }
+      ],
+      scenarios: [
+        { k: "Most likely", t: "Two copper prices", p: "Copper could stay dearer in the US than in London. Metal may keep moving there before the 2028 rise." },
+        { k: "Better", t: "Suppliers win relief", p: "Chile, Canada or Peru could agree terms that lower the tariff. Trade may then settle." },
+        { k: "Worse", t: "Mines fall short", p: "If mines also produce less than planned, factories outside the US could face shortages and higher costs." }
+      ],
+      signal: "The US Commerce Department's list of extra copper products, promised in the coming weeks. [2]",
+      sources: [
+        { t: "The White House, proclamation on copper imports, 30 December 2026", u: "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/" },
+        { t: "The White House, fact sheet on refined copper, December 2026", u: "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-addresses-national-security-risks-by-protecting-the-american-copper-refining-industry/" },
+        { t: "US Geological Survey, Mineral Commodity Summaries 2026, copper", u: "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-copper.pdf" },
+        { t: "Reuters via Business Recorder, copper surges on Trump tariffs, 31 December 2026", u: "https://www.brecorder.com/news/40456191/copper-surges-on-trump-tariffs-as-more-metal-due-to-move-to-us" },
+        { t: "Bloomberg via ThePrint, Trump jolts metal markets with 15% tariff on refined copper, 31 December 2026", u: "https://theprint.in/world/trump-jolts-metal-markets-with-15-tariff-on-refined-copper/3140831/" },
+        { t: "Reuters via Yahoo Finance, analysts react to the US copper tariff, 31 December 2026", u: "https://finance.yahoo.com/markets/commodities/articles/reaction-us-imposing-import-tariffs-060401802.html" },
+        { t: "ING, US copper tariffs deepen global supply divide, December 2026", u: "https://think.ing.com/articles/us-copper-tariffs-deepen-global-supply-divide" },
+        { t: "Al Jazeera, Trump announces 15 percent tariff on copper imports, 1 January 2027", u: "https://www.aljazeera.com/economy/2027/1/1/trump-announces-15-percent-tariff-on-copper-imports-to-us" }
+      ]
+    },
+    {
       slug: "us-chip-curbs-tighten-in-steps",
       big: { n: "Day 150", t: "when rules on chipmaking machines are due" },
       brief: ["A US law limiting advanced chip sales to China is due to take effect around 1 January.", "Rules on chipmaking machines, including those made by US allies, are due about five months later.", "China has promised a response but has not said what it would be."],
